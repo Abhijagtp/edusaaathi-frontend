@@ -26,7 +26,6 @@ const groups: Array<{ label: string; items: Array<{ label: string; href: string;
   { label: "Insights", items: [{ label: "Analytics & Reports", href: "/adminuser/analytics", icon: "analytics" }] },
   { label: "Configuration", items: [
     { label: "Course Management", href: "/adminuser/courses", icon: "file-text" },
-    { label: "Website Content", href: "/adminuser/website-content", icon: "content" },
     { label: "Settings", href: "/adminuser/settings", icon: "settings" },
   ] },
 ];
