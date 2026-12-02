@@ -5,7 +5,6 @@ import type { AdmissionStatus, Institution } from "@/lib/university-types";
 import { ADMISSION_STATUS_LABELS } from "@/lib/university-types";
 import { resolveMediaUrl } from "@/lib/university-api";
 import { AdminButton } from "./admin-ui";
-import styles from "./admin.module.css";
 
 type PreviewProps = {
   title: string;
@@ -33,125 +32,134 @@ export function BannerPreview({
   admissionStatus,
 }: PreviewProps) {
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
-  const logoUrl = resolveMediaUrl(institution?.logo);
-  const imgUrl = resolveMediaUrl(viewport === "mobile" && mobileBannerImage ? mobileBannerImage : bannerImage);
+  const desktopUrl =
+    resolveMediaUrl(bannerImage) ||
+    resolveMediaUrl(institution?.cover_image) ||
+    "/images/elegant-education-globe.webp";
+  const mobileUrl = resolveMediaUrl(mobileBannerImage) || desktopUrl;
+  const bgUrl = viewport === "mobile" ? mobileUrl : desktopUrl;
+
+  const statusText = (ADMISSION_STATUS_LABELS[admissionStatus] || "Admissions Open").toUpperCase();
+  const announcement =
+    description.trim() ||
+    (featuredCourses.length
+      ? `Applications are now open for ${featuredCourses.join(", ")} programmes.`
+      : title || "Explore programmes and admission opportunities.");
 
   return (
-    <div style={{ border: "1px solid #e2e8f0", borderRadius: 14, padding: 16, background: "#f8fafc" }}>
+    <div style={{ border: "1px solid #e2e8f0", borderRadius: 14, padding: 16, background: "#F7F3EC" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-        <strong style={{ fontSize: 13, color: "#0f172a" }}>Live Banner Preview</strong>
+        <strong style={{ fontSize: 13, color: "#172342" }}>Live Announcement Ticker Preview</strong>
         <div style={{ display: "flex", gap: 6 }}>
           <AdminButton
             type="button"
             variant={viewport === "desktop" ? "primary" : "secondary"}
             onClick={() => setViewport("desktop")}
           >
-            Desktop
+            Desktop (112px)
           </AdminButton>
           <AdminButton
             type="button"
             variant={viewport === "mobile" ? "primary" : "secondary"}
             onClick={() => setViewport("mobile")}
           >
-            Mobile
+            Mobile (96px)
           </AdminButton>
         </div>
       </div>
 
       <div
         style={{
-          maxWidth: viewport === "mobile" ? 360 : "100%",
+          maxWidth: viewport === "mobile" ? 375 : "100%",
+          height: viewport === "mobile" ? 96 : 114,
           marginInline: "auto",
-          background: "#fffefa",
-          border: "1px solid #deded9",
-          borderRadius: 16,
-          padding: viewport === "mobile" ? 18 : 24,
-          boxShadow: "0 10px 28px rgba(23,35,63,0.06)",
-          display: "grid",
-          gridTemplateColumns: viewport === "desktop" && imgUrl ? "1fr 220px" : "1fr",
-          gap: 20,
+          borderRadius: 14,
+          overflow: "hidden",
+          padding: viewport === "mobile" ? "10px 14px" : "14px 26px",
+          backgroundImage: `linear-gradient(95deg, rgba(23, 35, 66, 0.92) 0%, rgba(23, 35, 66, 0.76) 55%, rgba(23, 35, 66, 0.45) 100%), url("${bgUrl}")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          display: "flex",
           alignItems: "center",
-          color: "#17233f",
+          justifyContent: "space-between",
+          gap: 16,
+          color: "#FFFFFF",
+          boxShadow: "0 10px 26px rgba(23, 35, 66, 0.14)",
         }}
       >
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-            {logoUrl ? (
-              <img
-                src={logoUrl}
-                alt={institution?.name || "Institution logo"}
-                style={{ width: 38, height: 38, borderRadius: 8, objectFit: "contain", border: "1px solid #e5e7eb", background: "#fff", padding: 3 }}
-              />
-            ) : null}
-            <div>
-              <div style={{ fontSize: 15, fontWeight: 700 }}>{institution?.name || "Partner Institution"}</div>
-              <span
-                style={{
-                  display: "inline-block",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  padding: "2px 8px",
-                  borderRadius: 999,
-                  background: "#fef3c7",
-                  color: "#92400e",
-                }}
-              >
-                {ADMISSION_STATUS_LABELS[admissionStatus]} • {academicYear || "2026–27"}
-              </span>
-            </div>
-          </div>
-
-          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>
-            {title || "Admissions Open"}
-          </div>
-
-          {featuredCourses.length > 0 ? (
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#c86632", marginBottom: 8 }}>
-              {featuredCourses.join("  |  ")}
-            </div>
-          ) : null}
-
-          <p style={{ fontSize: 13, color: "#475569", margin: "0 0 12px" }}>
-            {description || "Explore programmes and admission opportunities."}
-          </p>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <span
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                background: "#df7d3b",
-                color: "#fff",
-                fontWeight: 700,
-                fontSize: 13,
-                padding: "10px 16px",
-                borderRadius: 8,
+                fontSize: 9.5,
+                fontWeight: 800,
+                letterSpacing: "0.09em",
+                padding: "2px 8px",
+                borderRadius: 999,
+                background: "rgba(228, 125, 56, 0.22)",
+                border: "1px solid rgba(228, 125, 56, 0.6)",
+                color: "#FFD9BE",
               }}
             >
-              {ctaLabel || "Explore University"} →
+              {statusText}
             </span>
-            {applicationDeadline ? (
-              <span style={{ fontSize: 12, color: "#64748b" }}>
-                Apply by: <strong>{applicationDeadline}</strong>
+            {academicYear ? (
+              <span style={{ fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,0.82)" }}>
+                {academicYear}
               </span>
             ) : null}
           </div>
+          <div
+            style={{
+              fontSize: viewport === "mobile" ? 15 : 19,
+              fontWeight: 750,
+              lineHeight: 1.2,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
+            {institution?.name || "Partner University"}
+          </div>
+          {viewport === "desktop" ? (
+            <div
+              style={{
+                fontSize: 12.5,
+                color: "rgba(255,255,255,0.86)",
+                marginTop: 3,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {announcement}
+            </div>
+          ) : null}
         </div>
 
-        {imgUrl ? (
-          <img
-            src={imgUrl}
-            alt={title}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, flexShrink: 0 }}>
+          {viewport === "desktop" && applicationDeadline ? (
+            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.82)" }}>
+              Apply by <strong>{applicationDeadline}</strong>
+            </span>
+          ) : null}
+          <span
             style={{
-              width: "100%",
-              height: viewport === "mobile" ? 140 : 150,
-              objectFit: "cover",
-              borderRadius: 12,
-              border: "1px solid #e5e7eb",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              background: "#E47D38",
+              color: "#FFFFFF",
+              fontWeight: 700,
+              fontSize: viewport === "mobile" ? 11.5 : 12.5,
+              padding: viewport === "mobile" ? "7px 12px" : "9px 16px",
+              borderRadius: 8,
+              whiteSpace: "nowrap",
             }}
-          />
-        ) : null}
+          >
+            {ctaLabel || "Explore University"} →
+          </span>
+        </div>
       </div>
     </div>
   );

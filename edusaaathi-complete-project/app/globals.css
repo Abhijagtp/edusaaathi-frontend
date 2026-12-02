@@ -1156,34 +1156,161 @@ img, svg { max-width: 100%; }
 .adm-badge--closing { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 .adm-badge--closed { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-/* Homepage Campaign Banner */
-.campaign-section { padding-block: clamp(28px, 4vw, 48px); background: var(--paper); }
-.campaign-section__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-.campaign-section__controls { display: flex; align-items: center; gap: 18px; }
-.campaign-carousel__nav { display: inline-flex; align-items: center; gap: 8px; }
-.campaign-carousel__btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-weight: 700; cursor: pointer; display: grid; place-items: center; transition: background .2s ease, border-color .2s ease, color .2s ease; }
-.campaign-carousel__btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-.campaign-carousel__counter { font-size: 12px; font-weight: 700; color: var(--muted); min-width: 40px; text-align: center; }
-.campaign-carousel__dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
-.campaign-carousel__dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: #d2d1ca; cursor: pointer; padding: 0; transition: width .2s ease, background .2s ease; }
-.campaign-carousel__dot--active { width: 22px; background: var(--saffron); }
+/* University Admissions Announcement Ticker (Editorial Horizontal Banner) */
+.adm-ticker-section { width: 100%; background: #F7F3EC; padding: 12px 0 4px; position: relative; z-index: 4; }
+.adm-ticker-container { width: min(100% - 28px, 1250px); margin-inline: auto; }
+.adm-ticker-frame {
+  position: relative;
+  height: 96px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 35, 66, 0.14);
+  box-shadow: 0 10px 28px rgba(23, 35, 66, 0.12);
+  background-color: #172342;
+  background-image:
+    linear-gradient(95deg, rgba(23, 35, 66, 0.94) 0%, rgba(23, 35, 66, 0.78) 58%, rgba(23, 35, 66, 0.48) 100%),
+    var(--ticker-bg-mobile);
+  background-size: cover;
+  background-position: center;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.adm-ticker-frame:hover { box-shadow: 0 14px 34px rgba(23, 35, 66, 0.18); }
 
-.campaign-banner { display: grid; grid-template-columns: 1fr minmax(240px, 340px); gap: clamp(20px, 3vw, 40px); align-items: center; background: var(--white); border: 1px solid #e4e2da; border-radius: 20px; padding: clamp(22px, 3vw, 34px); box-shadow: 0 12px 32px rgba(23, 35, 63, 0.06); }
-.campaign-banner:has(.campaign-banner__media:empty), .campaign-banner:not(:has(.campaign-banner__media)) { grid-template-columns: 1fr; }
-.campaign-banner__top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.campaign-banner__logo { width: 48px; height: 48px; border-radius: 12px; border: 1px solid #e6e5de; background: #fff; padding: 5px; display: grid; place-items: center; flex-shrink: 0; }
-.campaign-banner__logo img { width: 100%; height: 100%; object-fit: contain; }
-.campaign-banner__inst { margin: 0 0 4px; font-size: 14px; font-weight: 750; color: var(--ink); }
-.campaign-banner__badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.campaign-banner__year { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
-.campaign-banner__title { margin: 0 0 8px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; letter-spacing: -.03em; color: var(--ink); line-height: 1.2; }
-.campaign-banner__courses { margin: 0 0 10px; font-size: 13px; font-weight: 750; color: var(--saffron-deep); letter-spacing: .01em; }
-.campaign-banner__desc { margin: 0 0 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.65; max-width: 620px; }
-.campaign-banner__actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.campaign-banner__cta { min-height: 46px; }
-.campaign-banner__deadline { font-size: 12.5px; color: var(--muted); }
-.campaign-banner__media img { width: 100%; height: 210px; object-fit: cover; border-radius: 14px; border: 1px solid #e6e5de; display: block; }
-.campaign-banner__img--mobile { display: none; }
+.adm-ticker-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  color: #FFFFFF;
+  text-decoration: none;
+  animation: admTickerFade .45s ease;
+}
+
+.adm-ticker-left { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.adm-ticker-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.adm-ticker-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(228, 125, 56, 0.22);
+  border: 1px solid rgba(228, 125, 56, 0.65);
+  color: #FFD9BE;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.3;
+}
+.adm-ticker-year { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
+.adm-ticker-university {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-ticker-announcement {
+  display: none;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-ticker-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.adm-ticker-deadline { display: none; font-size: 12px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.adm-ticker-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #E47D38;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(228, 125, 56, 0.28);
+  transition: background .2s ease, transform .2s ease;
+}
+.adm-ticker-cta svg { width: 15px; height: 15px; transition: transform .2s ease; }
+.adm-ticker-banner:hover .adm-ticker-cta { background: #cf6b28; }
+.adm-ticker-banner:hover .adm-ticker-cta svg { transform: translateX(3px); }
+
+.adm-ticker-controls {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+}
+.adm-ticker-nav-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(23, 35, 66, 0.65);
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.adm-ticker-nav-btn:hover { background: #E47D38; border-color: #E47D38; }
+.adm-ticker-dots { display: inline-flex; align-items: center; gap: 5px; }
+.adm-ticker-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+.adm-ticker-dot--active { width: 16px; background: #E47D38; }
+
+@keyframes admTickerFade {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (min-width: 720px) {
+  .adm-ticker-container { width: min(100% - 72px, 1250px); }
+  .adm-ticker-frame {
+    height: 104px;
+    background-image:
+      linear-gradient(95deg, rgba(23, 35, 66, 0.92) 0%, rgba(23, 35, 66, 0.72) 55%, rgba(23, 35, 66, 0.40) 100%),
+      var(--ticker-bg-desktop);
+  }
+  .adm-ticker-banner { padding: 14px 26px; gap: 20px; }
+  .adm-ticker-university { font-size: 19px; }
+  .adm-ticker-announcement { display: block; }
+  .adm-ticker-cta { padding: 10px 18px; font-size: 13px; }
+}
+
+@media (min-width: 1025px) {
+  .adm-ticker-frame { height: 116px; border-radius: 15px; }
+  .adm-ticker-banner { padding: 16px 32px; }
+  .adm-ticker-university { font-size: 21px; }
+  .adm-ticker-announcement { font-size: 13px; }
+  .adm-ticker-deadline { display: inline-block; }
+  .adm-ticker-right { flex-direction: column; align-items: flex-end; gap: 6px; }
+}
 
 /* Directory Grid & Filters */
 .inst-featured-section { padding-block: 16px 48px; }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/hero";
-import { AdmissionCampaignCarousel } from "@/components/admission-campaign-carousel";
+import { AdmissionAnnouncementTicker } from "@/components/admission-announcement-ticker";
 import { ServiceCards } from "@/components/service-cards";
 import { CourseCard } from "@/components/course-card";
 import { FaqList } from "@/components/faq-list";
@@ -47,8 +47,8 @@ export default async function HomePage() {
   return (
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <AdmissionAnnouncementTicker campaigns={featuredCampaigns} />
       <Hero />
-      <AdmissionCampaignCarousel campaigns={featuredCampaigns} />
       <ServiceCards />
 
       <section id="courses" className="course-section section-pad" aria-labelledby="courses-title">
