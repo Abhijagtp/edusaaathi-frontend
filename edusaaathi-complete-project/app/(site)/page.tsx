@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/hero";
-import { AdmissionAnnouncementTicker } from "@/components/admission-announcement-ticker";
+import { AdmissionAnnouncementTicker } from "@/components/admissions/admission-announcement-ticker";
+import { MobileFloatingAdmissionCard } from "@/components/admissions/mobile-floating-admission-card";
+import { UniversitiesSection } from "@/components/universities/universities-section";
 import { ServiceCards } from "@/components/service-cards";
 import { CourseCard } from "@/components/course-card";
 import { FaqList } from "@/components/faq-list";
 import { EnquiryTrigger } from "@/components/enquiry-trigger";
 import { ArrowRightIcon, ArrowUpRightIcon, BookIcon, CheckIcon, CompassIcon, RouteIcon, SparkIcon } from "@/components/icons";
 import { getCourses } from "@/lib/data-store";
-import { getFeaturedCampaigns } from "@/lib/university-api";
+import { getFeaturedCampaignsWithSource, getFeaturedInstitutionsWithSource } from "@/lib/university-api";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -27,10 +29,15 @@ export const metadata: Metadata = {
 const courseOrder = ["bca", "bba", "mba", "b-tech", "mca", "b-com"];
 
 export default async function HomePage() {
-  const [courses, featuredCampaigns] = await Promise.all([
+  const [courses, campaignsResult, institutionsResult] = await Promise.all([
     getCourses(),
-    getFeaturedCampaigns(),
+    getFeaturedCampaignsWithSource(),
+    getFeaturedInstitutionsWithSource(6),
   ]);
+  const featuredCampaigns = campaignsResult.campaigns;
+  const campaignsAreDemo = campaignsResult.source === "demo";
+  const featuredInstitutions = institutionsResult.institutions;
+  const institutionsAreDemo = institutionsResult.source === "demo";
   const orderedCourses = [...courses].sort((a, b) => {
     const aIndex = courseOrder.indexOf(a.slug);
     const bIndex = courseOrder.indexOf(b.slug);
@@ -47,9 +54,11 @@ export default async function HomePage() {
   return (
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <AdmissionAnnouncementTicker campaigns={featuredCampaigns} />
+      {/* Same campaign list feeds the desktop/tablet ticker and the mobile floating advertisement. */}
+      <AdmissionAnnouncementTicker campaigns={featuredCampaigns} demo={campaignsAreDemo} />
+      <MobileFloatingAdmissionCard campaigns={featuredCampaigns} demo={campaignsAreDemo} />
       <Hero />
-      <ServiceCards />
+      <UniversitiesSection institutions={featuredInstitutions} demo={institutionsAreDemo} />
 
       <section id="courses" className="course-section section-pad" aria-labelledby="courses-title">
         <div className="page-wrap">
@@ -76,6 +85,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <ServiceCards />
 
       <section id="how" className="how-section section-pad" aria-labelledby="how-title">
         <div className="page-wrap">
