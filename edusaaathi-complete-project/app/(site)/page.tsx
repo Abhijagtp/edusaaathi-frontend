@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/hero";
+import { AdmissionCampaignCarousel } from "@/components/admission-campaign-carousel";
 import { ServiceCards } from "@/components/service-cards";
 import { CourseCard } from "@/components/course-card";
 import { FaqList } from "@/components/faq-list";
 import { EnquiryTrigger } from "@/components/enquiry-trigger";
 import { ArrowRightIcon, ArrowUpRightIcon, BookIcon, CheckIcon, CompassIcon, RouteIcon, SparkIcon } from "@/components/icons";
 import { getCourses } from "@/lib/data-store";
+import { getFeaturedCampaigns } from "@/lib/university-api";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +27,10 @@ export const metadata: Metadata = {
 const courseOrder = ["bca", "bba", "mba", "b-tech", "mca", "b-com"];
 
 export default async function HomePage() {
-  const courses = await getCourses();
+  const [courses, featuredCampaigns] = await Promise.all([
+    getCourses(),
+    getFeaturedCampaigns(),
+  ]);
   const orderedCourses = [...courses].sort((a, b) => {
     const aIndex = courseOrder.indexOf(a.slug);
     const bIndex = courseOrder.indexOf(b.slug);
@@ -43,6 +48,7 @@ export default async function HomePage() {
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <Hero />
+      <AdmissionCampaignCarousel campaigns={featuredCampaigns} />
       <ServiceCards />
 
       <section id="courses" className="course-section section-pad" aria-labelledby="courses-title">

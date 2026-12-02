@@ -10,9 +10,10 @@ import { getWhatsAppHref } from "@/lib/config";
 
 const NAV_ITEMS = [
   { href: "/courses", label: "Explore courses", badge: "01" },
-  { href: "/#how", label: "How it works", badge: "02" },
-  { href: "/#why", label: "Why Edusaaathi", badge: "03" },
-  { href: "/#faqs", label: "FAQs", badge: "04" },
+  { href: "/universities", label: "Universities", badge: "02" },
+  { href: "/#how", label: "How it works", badge: "03" },
+  { href: "/#why", label: "Why Edusaaathi", badge: "04" },
+  { href: "/#faqs", label: "FAQs", badge: "05" },
 ];
 
 export function SiteHeader() {
