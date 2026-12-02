@@ -37,10 +37,6 @@ NEXT_PUBLIC_WHATSAPP_NUMBER=
 NEXT_PUBLIC_CONTACT_EMAIL=
 ADMIN_PASSWORD=
 ADMIN_SESSION_SECRET=
-# Optional: Django backend used by the university / admissions readers (defaults to http://127.0.0.1:8000)
-NEXT_PUBLIC_BACKEND_URL=
-# Optional: `auto` (default) | `demo` | `backend` — see "University & admissions content" below
-NEXT_PUBLIC_UNIVERSITY_DATA_SOURCE=
 ```
 
 `NEXT_PUBLIC_WHATSAPP_NUMBER` must be the business number in international format, digits only (for India, include `91` and omit `+`). Until it is configured, WhatsApp links open WhatsApp's recipient chooser with the course-specific message prefilled. No client contact details or business number were supplied with the brief, so the project intentionally does not invent one. `NEXT_PUBLIC_CONTACT_EMAIL` is optional.
@@ -48,8 +44,6 @@ NEXT_PUBLIC_UNIVERSITY_DATA_SOURCE=
 ## What is included
 
 - A premium editorial homepage with an education-globe hero background and student-study counselling panel, paired with reduced-motion-aware entrance animation.
-- A cinematic university admissions ticker below the navigation bar (desktop/tablet) that rotates published homepage campaigns every 7 s with cross-fade transitions, hover/focus pause, previous/next arrows and pagination dots. On phones it is replaced by a compact floating advertisement fixed to the right edge (8 s rotation, dismissible for the browsing session via `sessionStorage`, automatically shifted clear of the WhatsApp button). Both variants share one campaign list.
-- A "Universities & Colleges" section directly above the Courses section: editorial partner cards with cover photography, logo, location, type, admission status, featured courses and an Explore University call to action — three columns on desktop, two on tablets, a swipeable snap-scroll row with pagination dots on phones. It links to the existing `/universities` directory and `/universities/[slug]` profiles.
 - Course discovery, editorial three-step guidance, why Edusaaathi, counselling CTA, native accessible FAQ accordions and footer.
 - `/courses` and `/courses/[slug]` pages, dynamic page metadata, canonical URLs, course-list and breadcrumb JSON-LD, sitemap and robots routes, and a custom 404.
 - A delayed, dismissible enquiry dialog. Its form validates and saves before showing success; a dismissal is remembered in local storage for seven days.
@@ -65,12 +59,6 @@ The bundled store is a small, file-backed first-version adapter so this project 
 
 The privacy and terms pages are clearly marked as working drafts because final legal and data-retention details were not provided. Have them reviewed and aligned with the deployed storage/contact process before launch.
 
-## University & admissions content (homepage)
-
-University and admission-campaign data come from the existing Django backend — no backend changes are involved. `lib/university-api.ts` reads three endpoints on the server (`GET /api/admission-campaigns/featured/`, `GET /api/institutions/`, `GET /api/institutions/{slug}/`), never surfaces drafts, expired or homepage-hidden campaigns, and resolves `/media/…` paths against `NEXT_PUBLIC_BACKEND_URL`. The homepage shows featured institutions first (then by display order, up to six), and hides the ticker, floating advertisement and Universities section entirely when there is nothing to show.
-
-**Previewing without the backend.** When the backend cannot be reached, the readers fall back to the clearly separated placeholder dataset in `lib/demo-university-data.ts` (generic "ABC University"-style profiles, flagged with a discreet *Sample* label in the UI and never presented as real institutions, deadlines or claims). This only happens outside production; a production build with an unreachable backend renders the sections empty, as before. `NEXT_PUBLIC_UNIVERSITY_DATA_SOURCE` overrides the automatic choice: `demo` always uses the placeholder dataset (useful for design reviews or static demos), `backend` never does. Delete `lib/demo-university-data.ts`, `public/images/campus-*.webp` and `public/images/demo/` once the backend is the only source.
-
 ## Project structure
 
 ```text
@@ -80,11 +68,8 @@ app/
   api/                    Public enquiry/course and protected admin APIs
   globals.css             Tailwind v4 theme plus responsive visual system
 components/               Hero, course cards, forms, motion and admin UI
-  admissions/             Announcement ticker, slide, mobile floating advertisement
-  universities/           Homepage Universities section, header, carousel and card
-lib/                      Types, config, auth, university readers and file-backed data adapter
-  demo-university-data.ts Placeholder partner/campaign data (preview fallback only)
+lib/                      Types, config, auth and file-backed data adapter
 data/                     Editable starter course data and enquiry store
 public/fonts/             Self-hosted Manrope variable WOFF2 + licence
-public/images/            Hero and counselling backgrounds, demo campus photography (`campus-*`), sample monogram logos (`demo/`)
+public/images/            Education-globe hero and student-study counselling backgrounds
 ```

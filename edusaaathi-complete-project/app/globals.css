@@ -1156,183 +1156,160 @@ img, svg { max-width: 100%; }
 .adm-badge--closing { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 .adm-badge--closed { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-/* --- Admissions ticker (desktop / tablet) & floating advertisement (mobile) --- */
-.adm-ticker { position: relative; z-index: 4; display: none; padding: 14px 0 10px; background: var(--paper); }
-.adm-ticker__container { width: min(92%, 1200px); margin-inline: auto; }
-.adm-ticker__frame {
+/* University Admissions Announcement Ticker (Editorial Horizontal Banner) */
+.adm-ticker-section { width: 100%; background: #F7F3EC; padding: 12px 0 4px; position: relative; z-index: 4; }
+.adm-ticker-container { width: min(100% - 28px, 1250px); margin-inline: auto; }
+.adm-ticker-frame {
   position: relative;
-  height: 100px;
-  overflow: hidden;
+  height: 96px;
   border-radius: 14px;
+  overflow: hidden;
   border: 1px solid rgba(23, 35, 66, 0.14);
-  background-color: #172342;
-  box-shadow: 0 12px 30px rgba(23, 35, 66, 0.14);
-  transition: box-shadow .25s ease;
-}
-.adm-ticker__frame:hover { box-shadow: 0 16px 36px rgba(23, 35, 66, 0.2); }
-
-/* Each slide is a full-bleed link; the campaign photo is the real CSS background under a navy gradient. */
-.adm-ticker__slide {
-  position: absolute;
-  inset: 0;
-  display: block;
-  color: #FFFFFF;
-  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(23, 35, 66, 0.12);
   background-color: #172342;
   background-image:
-    linear-gradient(90deg, rgba(23, 35, 66, 0.95) 0%, rgba(23, 35, 66, 0.88) 36%, rgba(23, 35, 66, 0.72) 66%, rgba(23, 35, 66, 0.62) 100%),
-    linear-gradient(0deg, rgba(23, 35, 66, 0.35) 0%, rgba(23, 35, 66, 0) 45%),
-    var(--adm-slide-bg);
+    linear-gradient(95deg, rgba(23, 35, 66, 0.94) 0%, rgba(23, 35, 66, 0.78) 58%, rgba(23, 35, 66, 0.48) 100%),
+    var(--ticker-bg-mobile);
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
+  transition: box-shadow .25s ease, transform .25s ease;
 }
-.adm-ticker__slide[data-state="active"] { animation: admSlideIn .7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.adm-ticker__slide[data-state="previous"] { pointer-events: none; }
-.adm-ticker__slide:focus-visible { outline-offset: -5px; border-radius: 14px; }
+.adm-ticker-frame:hover { box-shadow: 0 14px 34px rgba(23, 35, 66, 0.18); }
 
-.adm-ticker__content { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 100%; padding: 12px 24px; }
-.adm-ticker__main { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; justify-content: center; }
-.adm-ticker__eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 5px; }
-.adm-ticker__badge {
-  display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
-  background: rgba(228, 125, 56, 0.18); border: 1px solid rgba(242, 161, 109, 0.55);
-  color: #FFD9BE; font-size: 9px; font-weight: 800; letter-spacing: .12em; line-height: 1.25; text-transform: uppercase; white-space: nowrap;
-}
-.adm-ticker__badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #F2A16D; box-shadow: 0 0 0 3px rgba(242, 161, 109, 0.18); }
-.adm-ticker__year { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, 0.84); white-space: nowrap; }
-.adm-ticker__sample { padding: 1px 6px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 4px; color: rgba(255, 255, 255, 0.6); font-size: 8px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; }
-.adm-ticker__university {
-  margin: 0; overflow: hidden; color: #FFFFFF; font-size: 20px; font-weight: 750; letter-spacing: -.03em; line-height: 1.15;
-  text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); white-space: nowrap;
-}
-.adm-ticker__announcement { margin: 3px 0 0; overflow: hidden; color: rgba(255, 255, 255, 0.86); font-size: 12px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
-.adm-ticker__courses { margin: 3px 0 0; overflow: hidden; color: #F2C7A6; font-size: 10px; font-weight: 750; letter-spacing: .1em; line-height: 1.3; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-
-.adm-ticker__aside { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 8px; }
-.adm-ticker__deadline { color: rgba(255, 255, 255, 0.84); font-size: 11.5px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
-.adm-ticker__deadline time { color: #FFFFFF; font-weight: 800; }
-.adm-ticker__cta {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 18px; border-radius: 9px;
-  background: #E47D38; color: #FFFFFF; font-size: 12.5px; font-weight: 750; white-space: nowrap;
-  box-shadow: 0 8px 18px rgba(228, 125, 56, 0.28);
-  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-.adm-ticker__cta svg { width: 15px; height: 15px; transition: transform .2s ease; }
-.adm-ticker__slide:hover .adm-ticker__cta { background: #cf6b28; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(228, 125, 56, 0.34); }
-.adm-ticker__slide:hover .adm-ticker__cta svg { transform: translateX(3px); }
-
-.adm-ticker__controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
-.adm-ticker__arrow {
-  display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border-radius: 50%;
-  border: 1px solid rgba(23, 35, 66, 0.18); background: transparent; color: #5b6678; cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
-}
-.adm-ticker__arrow:hover { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
-.adm-ticker__arrow svg { width: 13px; height: 13px; }
-.adm-ticker__dots { display: inline-flex; align-items: center; gap: 2px; }
-.adm-ticker__dot { display: grid; width: 22px; height: 24px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.adm-ticker__dot-mark { display: block; width: 6px; height: 6px; border-radius: 999px; background: rgba(23, 35, 66, 0.25); transition: width .25s ease, background .25s ease; }
-.adm-ticker__dot--active .adm-ticker__dot-mark { width: 18px; background: var(--saffron); }
-
-/* Compact ticker on tablets */
-@media (min-width: 768px) {
-  .adm-ticker { display: block; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .adm-ticker__frame { height: 96px; }
-  .adm-ticker__content { gap: 16px; padding: 12px 22px; }
-  .adm-ticker__announcement, .adm-ticker__deadline { display: none; }
-  .adm-ticker__university { font-size: 18px; }
-}
-@media (min-width: 1024px) {
-  .adm-ticker__frame { height: 120px; border-radius: 15px; }
-  .adm-ticker__content { gap: 32px; padding: 14px 32px; }
-  .adm-ticker__university { font-size: 21px; }
-}
-
-/* Floating advertisement — phones only, fixed to the right edge, clear of the WhatsApp button and the hero CTA row. */
-.adm-float {
-  position: fixed;
-  z-index: 98;
-  top: clamp(88px, 42svh, calc(100svh - 250px));
-  right: calc(12px + env(safe-area-inset-right, 0px));
-  width: clamp(155px, 44vw, 172px);
-  margin-top: calc(-1 * var(--adm-float-shift, 0px));
-  display: none;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .5s ease;
-}
-.adm-float--visible { opacity: 1; pointer-events: auto; }
-.adm-float__card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 4px;
-  min-height: 120px;
-  max-height: 140px;
-  overflow: hidden;
-  padding: 10px 11px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 14px;
-  background-color: #172342;
+.adm-ticker-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
   color: #FFFFFF;
-  box-shadow: 0 12px 28px rgba(23, 35, 66, 0.26);
-}
-.adm-float__bg {
-  position: absolute; inset: 0; z-index: -3;
-  background-image: var(--adm-float-bg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.adm-float__bg[data-state="active"] { animation: admFadeIn .8s ease both; }
-.adm-float__scrim { position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(23, 35, 66, 0.7) 0%, rgba(23, 35, 66, 0.8) 45%, rgba(23, 35, 66, 0.94) 100%); }
-.adm-float__top { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-.adm-float__badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 999px;
-  background: rgba(228, 125, 56, 0.2); border: 1px solid rgba(242, 161, 109, 0.55);
-  color: #FFD9BE; font-size: 7.5px; font-weight: 800; letter-spacing: .1em; line-height: 1.25; text-transform: uppercase; white-space: nowrap;
-}
-.adm-float__badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #F2A16D; }
-.adm-float__close {
-  display: grid; width: 26px; height: 26px; place-items: center; margin: -4px -5px 0 0; padding: 0; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(23, 35, 66, 0.45); color: rgba(255, 255, 255, 0.85); cursor: pointer;
-  transition: background .2s ease, color .2s ease;
-}
-.adm-float__close:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
-.adm-float__close svg { width: 11px; height: 11px; }
-/* Stretched link: the whole card (except the close button and dots) opens the university profile. */
-.adm-float__link { display: flex; min-width: 0; flex-direction: column; justify-content: flex-end; gap: 2px; color: inherit; }
-.adm-float__link::after { position: absolute; inset: 0; content: ""; }
-.adm-float__link:focus-visible { outline: none; }
-.adm-float__link:focus-visible::after { outline: 3px solid #e28a50; outline-offset: -4px; border-radius: 14px; }
-.adm-float__name {
-  display: -webkit-box; overflow: hidden; font-size: 13.5px; font-weight: 750; letter-spacing: -.02em; line-height: 1.2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-}
-.adm-float__year { display: flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.82); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
-.adm-float__sample { color: rgba(255, 255, 255, 0.5); font-size: 7px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.adm-float__cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: #F7A46B; font-size: 11px; font-weight: 800; }
-.adm-float__cta svg { width: 13px; height: 13px; transition: transform .2s ease; }
-.adm-float__link:hover .adm-float__cta svg, .adm-float__link:focus-visible .adm-float__cta svg { transform: translateX(3px); }
-.adm-float__dots { position: relative; z-index: 2; display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
-.adm-float__dot { display: grid; width: 14px; height: 12px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.adm-float__dot-mark { display: block; width: 4px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.4); transition: width .25s ease, background .25s ease; }
-.adm-float__dot--active .adm-float__dot-mark { width: 12px; background: #F2A16D; }
-@media (max-width: 767px) {
-  .adm-float { display: block; }
+  text-decoration: none;
+  animation: admTickerFade .45s ease;
 }
 
-@keyframes admSlideIn {
-  from { opacity: 0; transform: translateX(18px); }
+.adm-ticker-left { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.adm-ticker-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.adm-ticker-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(228, 125, 56, 0.22);
+  border: 1px solid rgba(228, 125, 56, 0.65);
+  color: #FFD9BE;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.3;
+}
+.adm-ticker-year { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
+.adm-ticker-university {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-ticker-announcement {
+  display: none;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-ticker-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.adm-ticker-deadline { display: none; font-size: 12px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
+.adm-ticker-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #E47D38;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(228, 125, 56, 0.28);
+  transition: background .2s ease, transform .2s ease;
+}
+.adm-ticker-cta svg { width: 15px; height: 15px; transition: transform .2s ease; }
+.adm-ticker-banner:hover .adm-ticker-cta { background: #cf6b28; }
+.adm-ticker-banner:hover .adm-ticker-cta svg { transform: translateX(3px); }
+
+.adm-ticker-controls {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+}
+.adm-ticker-nav-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(23, 35, 66, 0.65);
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.adm-ticker-nav-btn:hover { background: #E47D38; border-color: #E47D38; }
+.adm-ticker-dots { display: inline-flex; align-items: center; gap: 5px; }
+.adm-ticker-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: width .2s ease, background .2s ease;
+}
+.adm-ticker-dot--active { width: 16px; background: #E47D38; }
+
+@keyframes admTickerFade {
+  from { opacity: 0; transform: translateX(8px); }
   to { opacity: 1; transform: translateX(0); }
 }
-@keyframes admFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+
+@media (min-width: 720px) {
+  .adm-ticker-container { width: min(100% - 72px, 1250px); }
+  .adm-ticker-frame {
+    height: 104px;
+    background-image:
+      linear-gradient(95deg, rgba(23, 35, 66, 0.92) 0%, rgba(23, 35, 66, 0.72) 55%, rgba(23, 35, 66, 0.40) 100%),
+      var(--ticker-bg-desktop);
+  }
+  .adm-ticker-banner { padding: 14px 26px; gap: 20px; }
+  .adm-ticker-university { font-size: 19px; }
+  .adm-ticker-announcement { display: block; }
+  .adm-ticker-cta { padding: 10px 18px; font-size: 13px; }
+}
+
+@media (min-width: 1025px) {
+  .adm-ticker-frame { height: 116px; border-radius: 15px; }
+  .adm-ticker-banner { padding: 16px 32px; }
+  .adm-ticker-university { font-size: 21px; }
+  .adm-ticker-announcement { font-size: 13px; }
+  .adm-ticker-deadline { display: inline-block; }
+  .adm-ticker-right { flex-direction: column; align-items: flex-end; gap: 6px; }
 }
 
 /* Directory Grid & Filters */
@@ -1457,119 +1434,4 @@ img, svg { max-width: 100%; }
   .inst-filters__grid { grid-template-columns: 1fr; }
   .inst-courses-grid { grid-template-columns: 1fr; }
   .inst-enquiry-form__grid { grid-template-columns: 1fr; }
-}
-
-/* --- Homepage: Universities & Colleges section (above Courses) --- */
-.universities-section { position: relative; background: var(--paper); padding-top: clamp(16px, 3vw, 40px); }
-.universities-section__heading { margin-bottom: clamp(32px, 4vw, 48px); }
-.universities-section__heading .section-heading__aside { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.universities-section__heading .section-heading__aside p { margin-bottom: 0; }
-.universities-section__all { width: fit-content; }
-
-/* One markup, three layouts: swipe row (<768), two columns (768–1023), three columns (≥1024). */
-.university-carousel__track {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.university-carousel__item { display: flex; min-width: 0; }
-.university-carousel__dots { display: none; }
-
-.university-card {
-  position: relative;
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid #e7e6df;
-  border-radius: 18px;
-  background: var(--white);
-  box-shadow: 0 4px 18px rgba(27, 39, 58, 0.04);
-  transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s ease, border-color .3s ease;
-}
-.university-card:hover { transform: translateY(-5px); border-color: #e2bf9d; box-shadow: 0 16px 34px rgba(27, 39, 58, 0.09); }
-.university-card__cover { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #17233f 0%, #34445f 100%); }
-.university-card__cover-media { position: absolute; inset: 0; overflow: hidden; }
-.university-card__cover-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1); }
-.university-card:hover .university-card__cover-img { transform: scale(1.04); }
-.university-card__cover-fallback {
-  width: 100%; height: 100%;
-  background: radial-gradient(ellipse at 30% 20%, rgba(242, 161, 109, 0.35), transparent 60%), linear-gradient(135deg, #17233f 0%, #34445f 100%);
-}
-.university-card__status {
-  position: absolute; top: 12px; left: 12px; padding: 3px; border-radius: 999px;
-  background: rgba(255, 254, 250, 0.92); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-.university-card__status .adm-badge { padding: 3px 9px; font-size: 10px; }
-.university-card__logo {
-  position: absolute; left: 16px; bottom: -20px; display: grid; width: 54px; height: 54px; place-items: center; padding: 4px;
-  border: 2px solid var(--white); border-radius: 14px; background: var(--white); box-shadow: 0 6px 14px rgba(23, 35, 63, 0.14);
-}
-.university-card__logo img { width: 100%; height: 100%; border-radius: 10px; object-fit: contain; }
-.university-card__logo-fallback {
-  display: grid; width: 100%; height: 100%; place-items: center; border-radius: 10px;
-  background: var(--ink); color: #F2A16D; font-family: var(--serif); font-size: 15px; font-style: italic; font-weight: 600;
-}
-.university-card__body { display: flex; flex: 1; flex-direction: column; padding: 32px 20px 20px; }
-.university-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
-.university-card__type { color: var(--saffron-deep); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.university-card__loc { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.university-card__loc svg { width: 12px; height: 12px; flex: 0 0 auto; color: #9aa3ae; }
-.university-card__title { margin: 0 0 8px; color: var(--ink); font-size: 19px; font-weight: 750; letter-spacing: -.03em; line-height: 1.25; }
-.university-card__link { color: inherit; transition: color .2s ease; }
-.university-card__link::after { position: absolute; inset: 0; content: ""; }
-.university-card__link:focus-visible { outline: none; }
-.university-card__link:focus-visible::after { outline: 3px solid #e28a50; outline-offset: -3px; border-radius: 18px; }
-.university-card:hover .university-card__link { color: var(--saffron-deep); }
-.university-card__desc {
-  display: -webkit-box; overflow: hidden; margin: 0 0 12px; color: #697487; font-size: 12.5px; line-height: 1.6;
-  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-}
-.university-card__courses {
-  overflow: hidden; margin: 0 0 16px; color: var(--ink-soft); font-size: 10.5px; font-weight: 750; letter-spacing: .08em;
-  text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap;
-}
-.university-card__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid #efeee8; }
-.university-card__cta { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 11.5px; font-weight: 800; transition: color .2s ease; }
-.university-card__cta svg { width: 14px; height: 14px; color: var(--saffron); transition: transform .2s ease; }
-.university-card:hover .university-card__cta { color: var(--saffron-deep); }
-.university-card:hover .university-card__cta svg { transform: translateX(3px); }
-
-@media (max-width: 1023px) {
-  .university-carousel__track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 767px) {
-  .universities-section { padding-top: 8px; }
-  .universities-section__heading { margin-bottom: 26px; }
-  .universities-section__heading .section-heading__aside { gap: 12px; }
-  /* Full-bleed swipe row: first card aligns with the heading, the next card peeks in at the right edge. */
-  .university-carousel__track {
-    --university-gutter: 24px;
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--university-gutter);
-    margin-inline: calc(-1 * var(--university-gutter));
-    margin-bottom: -16px;
-    padding-inline: var(--university-gutter);
-    padding-bottom: 24px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .university-carousel__track::-webkit-scrollbar { display: none; }
-  .university-carousel__item { flex: 0 0 min(84vw, 360px); scroll-snap-align: start; }
-  .university-card__body { padding: 30px 18px 18px; }
-  .university-carousel__dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
-  .university-carousel__dot { display: grid; width: 22px; height: 20px; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
-  .university-carousel__dot-mark { display: block; width: 6px; height: 6px; border-radius: 999px; background: rgba(23, 35, 66, 0.22); transition: width .25s ease, background .25s ease; }
-  .university-carousel__dot--active .university-carousel__dot-mark { width: 18px; background: var(--saffron); }
-}
-@media (max-width: 640px) {
-  .university-carousel__track { --university-gutter: 19px; }
 }

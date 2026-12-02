@@ -6,18 +6,6 @@ export function ArrowRightIcon(props: IconProps) {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M4.75 12h14.5M13 5.75 19.25 12 13 18.25" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
-export function ChevronLeftIcon(props: IconProps) {
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-
-export function ChevronRightIcon(props: IconProps) {
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-
-export function MapPinIcon(props: IconProps) {
-  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M12 21s-6.5-5.4-6.5-10.3A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.7C18.5 15.6 12 21 12 21Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><circle cx="12" cy="10.75" r="2.25" stroke="currentColor" strokeWidth="1.6" /></svg>;
-}
-
 export function ArrowUpRightIcon(props: IconProps) {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><path d="M7 17 17 7M7.75 7H17v9.25" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
