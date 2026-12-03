@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { slugify } from "@/lib/format";
 import type {
   AdmissionStatus,
@@ -11,6 +11,7 @@ import type {
 } from "@/lib/university-types";
 import { resolveMediaUrl } from "@/lib/university-api";
 import { AdminButton, FieldGrid, Modal, TextAreaField, TextField, Toggle } from "./admin-ui";
+import { useAdminData } from "./admin-data-provider";
 import styles from "./admin.module.css";
 
 type Props = {
@@ -20,6 +21,20 @@ type Props = {
 };
 
 export function InstitutionForm({ institution, onClose, onSaved }: Props) {
+  const { courses: catalogCourses } = useAdminData();
+  const [selectedCatalogCourseIds, setSelectedCatalogCourseIds] = useState<number[]>(() =>
+    Array.isArray(institution?.catalog_courses)
+      ? institution.catalog_courses.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0)
+      : []
+  );
+
+  useEffect(() => {
+    setSelectedCatalogCourseIds(
+      Array.isArray(institution?.catalog_courses)
+        ? institution.catalog_courses.map((id) => Number(id)).filter((id) => Number.isFinite(id) && id > 0)
+        : []
+    );
+  }, [institution]);
   const [name, setName] = useState(institution?.name || "");
   const [slug, setSlug] = useState(institution?.slug || "");
   const [slugEdited, setSlugEdited] = useState(Boolean(institution?.slug));
@@ -127,6 +142,7 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
       display_priority: Number(displayPriority) || 0,
       publication_status: publicationStatus,
       is_partner: isPartner,
+      catalog_courses: selectedCatalogCourseIds,
     };
 
     try {
@@ -200,7 +216,6 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
           <label className={styles.field}>
             <span>Institution Type</span>
             <select
-              className={styles.select}
               value={institutionType}
               onChange={(e) => setInstitutionType(e.target.value as InstitutionType)}
             >
@@ -212,7 +227,6 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
           <label className={styles.field}>
             <span>Institution Category</span>
             <select
-              className={styles.select}
               value={category}
               onChange={(e) => setCategory(e.target.value as InstitutionCategory)}
             >
@@ -274,6 +288,64 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
           rows={2}
           placeholder="Concise summary displayed on directory cards."
         />
+
+        <div className={styles.field}>
+          <span>Offered Courses (Select from Course Management)</span>
+          {catalogCourses.length > 0 ? (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))",
+                gap: 8,
+                padding: 12,
+                border: "1px solid #cbd5e1",
+                borderRadius: 10,
+                background: "#f8fafc",
+                maxHeight: 190,
+                overflowY: "auto",
+              }}
+            >
+              {catalogCourses.map((course) => {
+                const numericId = Number(course.id);
+                const checked = selectedCatalogCourseIds.includes(numericId);
+                return (
+                  <label
+                    key={course.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "6px 8px",
+                      borderRadius: 8,
+                      background: checked ? "#eef2ff" : "#fff",
+                      border: checked ? "1px solid #818cf8" : "1px solid #e2e8f0",
+                      fontSize: 12.5,
+                      fontWeight: checked ? 700 : 500,
+                      color: "#0f172a",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        setSelectedCatalogCourseIds((prev) =>
+                          checked ? prev.filter((id) => id !== numericId) : [...prev, numericId]
+                        )
+                      }
+                      style={{ width: 15, height: 15, accentColor: "#4f46e5" }}
+                    />
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {course.name}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          ) : (
+            <small>No courses found in Course Management yet.</small>
+          )}
+        </div>
         <TextAreaField
           label="Full Description / Overview"
           name="full_description"
@@ -331,7 +403,6 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
           <label className={styles.field}>
             <span>Admission Status</span>
             <select
-              className={styles.select}
               value={admissionStatus}
               onChange={(e) => setAdmissionStatus(e.target.value as AdmissionStatus)}
             >
@@ -353,7 +424,6 @@ export function InstitutionForm({ institution, onClose, onSaved }: Props) {
           <label className={styles.field}>
             <span>Publication Status</span>
             <select
-              className={styles.select}
               value={publicationStatus}
               onChange={(e) => setPublicationStatus(e.target.value as PublicationStatus)}
             >

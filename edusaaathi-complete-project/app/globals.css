@@ -1156,160 +1156,300 @@ img, svg { max-width: 100%; }
 .adm-badge--closing { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
 .adm-badge--closed { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-/* University Admissions Announcement Ticker (Editorial Horizontal Banner) */
-.adm-ticker-section { width: 100%; background: #F7F3EC; padding: 12px 0 4px; position: relative; z-index: 4; }
-.adm-ticker-container { width: min(100% - 28px, 1250px); margin-inline: auto; }
-.adm-ticker-frame {
+/* Compact University Admissions Announcement Ticker Carousel (Animated Glass) */
+.adm-ticker-bar {
+  width: 100%;
+  background: linear-gradient(90deg, rgba(18, 28, 54, 0.94) 0%, rgba(23, 35, 66, 0.90) 50%, rgba(28, 43, 80, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(228, 125, 56, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 20px rgba(23, 35, 66, 0.14);
+  color: #FFFFFF;
   position: relative;
-  height: 96px;
-  border-radius: 14px;
+  z-index: 90;
   overflow: hidden;
-  border: 1px solid rgba(23, 35, 66, 0.14);
-  box-shadow: 0 10px 28px rgba(23, 35, 66, 0.12);
-  background-color: #172342;
-  background-image:
-    linear-gradient(95deg, rgba(23, 35, 66, 0.94) 0%, rgba(23, 35, 66, 0.78) 58%, rgba(23, 35, 66, 0.48) 100%),
-    var(--ticker-bg-mobile);
-  background-size: cover;
-  background-position: center;
-  transition: box-shadow .25s ease, transform .25s ease;
+  animation: admBarEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.adm-ticker-frame:hover { box-shadow: 0 14px 34px rgba(23, 35, 66, 0.18); }
-
-.adm-ticker-banner {
+.adm-ticker-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.05) 70%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-22deg);
+  animation: admGlassSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes admGlassSweep {
+  0%, 35% { transform: translateX(-120%) skewX(-22deg); }
+  100% { transform: translateX(340%) skewX(-22deg); }
+}
+@keyframes admBarEnter {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.adm-ticker-bar__inner {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 24px, 1360px);
+  min-height: 48px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  padding-block: 8px;
+}
+.adm-ticker-carousel__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.adm-ticker-carousel__track {
+  display: flex;
   width: 100%;
-  height: 100%;
-  padding: 12px 14px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.adm-ticker-carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
   color: #FFFFFF;
   text-decoration: none;
-  animation: admTickerFade .45s ease;
-}
-
-.adm-ticker-left { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.adm-ticker-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.adm-ticker-pill {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(228, 125, 56, 0.22);
-  border: 1px solid rgba(228, 125, 56, 0.65);
-  color: #FFD9BE;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .09em;
+  font-size: 12.5px;
   line-height: 1.3;
 }
-.adm-ticker-year { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.85); }
-.adm-ticker-university {
-  margin: 0;
-  font-size: 15.5px;
-  font-weight: 750;
-  letter-spacing: -.02em;
-  line-height: 1.2;
-  color: #FFFFFF;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.adm-ticker-bar__meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
-.adm-ticker-announcement {
-  display: none;
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.86);
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.adm-ticker-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-.adm-ticker-deadline { display: none; font-size: 12px; color: rgba(255, 255, 255, 0.86); white-space: nowrap; }
-.adm-ticker-cta {
-  display: inline-flex;
+.adm-ticker-bar__main {
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 14px;
-  border-radius: 9px;
-  background: #E47D38;
-  color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(228, 125, 56, 0.28);
-  transition: background .2s ease, transform .2s ease;
+  min-width: 0;
 }
-.adm-ticker-cta svg { width: 15px; height: 15px; transition: transform .2s ease; }
-.adm-ticker-banner:hover .adm-ticker-cta { background: #cf6b28; }
-.adm-ticker-banner:hover .adm-ticker-cta svg { transform: translateX(3px); }
-
-.adm-ticker-controls {
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
+.adm-ticker-bar__pill {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  z-index: 3;
-}
-.adm-ticker-nav-btn {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(23, 35, 66, 0.65);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #E47D38;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  animation: admPillGlow 2.4s ease-in-out infinite;
+}
+@keyframes admPillGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(228, 125, 56, 0.45); }
+  50% { box-shadow: 0 0 14px 2px rgba(228, 125, 56, 0.75); }
+}
+.adm-ticker-bar__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  animation: admTickerPulse 1.8s infinite;
+}
+@keyframes admTickerPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); transform: scale(1); }
+  50% { transform: scale(1.2); }
+  70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+}
+.adm-ticker-bar__year {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+.adm-ticker-bar__uni {
+  font-weight: 750;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-ticker-bar__courses {
+  display: none;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-ticker-bar__deadline {
+  display: none;
+  flex-shrink: 0;
+  color: #FFD9BE;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.adm-ticker-bar__cta {
+  position: relative;
+  overflow: hidden;
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(228, 125, 56, 0.16);
+  border: 1px solid rgba(228, 125, 56, 0.45);
+  color: #FFB685;
+  font-size: 11.5px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.adm-ticker-bar__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.25) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: admCtaSheen 3.8s ease-in-out infinite;
+}
+@keyframes admCtaSheen {
+  0%, 65% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.adm-ticker-bar__cta svg {
+  width: 14px;
+  height: 14px;
+  animation: admArrowNudge 2.2s ease-in-out infinite;
+  transition: transform .2s ease;
+}
+@keyframes admArrowNudge {
+  0%, 70%, 100% { transform: translateX(0); }
+  85% { transform: translateX(3px); }
+}
+.adm-ticker-carousel__slide:hover .adm-ticker-bar__cta {
+  background: #E47D38;
+  border-color: #E47D38;
+  color: #FFFFFF;
+}
+.adm-ticker-carousel__slide:hover .adm-ticker-bar__cta svg { transform: translateX(3px); }
+
+.adm-ticker-bar__controls {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.adm-ticker-bar__btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 14px;
   line-height: 1;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
-.adm-ticker-nav-btn:hover { background: #E47D38; border-color: #E47D38; }
-.adm-ticker-dots { display: inline-flex; align-items: center; gap: 5px; }
-.adm-ticker-dot {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
-  cursor: pointer;
-  transition: width .2s ease, background .2s ease;
-}
-.adm-ticker-dot--active { width: 16px; background: #E47D38; }
+.adm-ticker-bar__btn:hover { background: #E47D38; border-color: #E47D38; }
+.adm-ticker-bar__count { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.72); min-width: 24px; text-align: center; }
 
-@keyframes admTickerFade {
-  from { opacity: 0; transform: translateX(8px); }
-  to { opacity: 1; transform: translateX(0); }
+.adm-ticker-desktop {
+  display: none;
+}
+.adm-ticker-mobile-marquee {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 10px;
+}
+.adm-ticker-mobile-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: admMobileMarquee 22s linear infinite;
+  will-change: transform;
+}
+.adm-ticker-bar:hover .adm-ticker-mobile-marquee__track,
+.adm-ticker-bar:active .adm-ticker-mobile-marquee__track {
+  animation-play-state: paused;
+}
+.adm-ticker-mobile-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.adm-ticker-mobile-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.adm-ticker-mobile-marquee__courses {
+  color: rgba(255, 255, 255, 0.86);
+}
+.adm-ticker-mobile-marquee__sep {
+  margin-left: 8px;
+  color: rgba(255, 255, 255, 0.35);
+}
+@keyframes admMobileMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 @media (min-width: 720px) {
-  .adm-ticker-container { width: min(100% - 72px, 1250px); }
-  .adm-ticker-frame {
-    height: 104px;
-    background-image:
-      linear-gradient(95deg, rgba(23, 35, 66, 0.92) 0%, rgba(23, 35, 66, 0.72) 55%, rgba(23, 35, 66, 0.40) 100%),
-      var(--ticker-bg-desktop);
-  }
-  .adm-ticker-banner { padding: 14px 26px; gap: 20px; }
-  .adm-ticker-university { font-size: 19px; }
-  .adm-ticker-announcement { display: block; }
-  .adm-ticker-cta { padding: 10px 18px; font-size: 13px; }
+  .adm-ticker-mobile-marquee { display: none; }
+  .adm-ticker-desktop { display: flex; }
+  .adm-ticker-bar__inner { width: min(100% - 72px, 1360px); gap: 14px; padding-block: 7px; }
+  .adm-ticker-carousel__slide { flex-direction: row; align-items: center; gap: 10px; font-size: 13px; }
+  .adm-ticker-bar__meta { flex-shrink: 0; }
+  .adm-ticker-bar__main { flex: 1; min-width: 0; gap: 10px; }
+  .adm-ticker-bar__courses { display: inline; }
+  .adm-ticker-bar__cta { font-size: 12px; padding: 4px 12px; }
 }
 
 @media (min-width: 1025px) {
-  .adm-ticker-frame { height: 116px; border-radius: 15px; }
-  .adm-ticker-banner { padding: 16px 32px; }
-  .adm-ticker-university { font-size: 21px; }
-  .adm-ticker-announcement { font-size: 13px; }
-  .adm-ticker-deadline { display: inline-block; }
-  .adm-ticker-right { flex-direction: column; align-items: flex-end; gap: 6px; }
+  .adm-ticker-bar__deadline { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-ticker-bar, .adm-ticker-bar::before, .adm-ticker-bar__pill, .adm-ticker-bar__pulse, .adm-ticker-bar__cta::after, .adm-ticker-bar__cta svg, .adm-ticker-mobile-marquee__track {
+    animation: none;
+  }
+  .adm-ticker-carousel__track { transition: none; }
+}
+
+.uni-home-section {
+  background: var(--paper);
+  border-bottom: 1px solid rgba(23, 35, 63, 0.06);
 }
 
 /* Directory Grid & Filters */

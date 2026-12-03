@@ -42,9 +42,10 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
           <Link href={`/universities/${institution.slug}`}>{institution.name}</Link>
         </h3>
 
-        {institution.short_description ? (
-          <p className="inst-card__desc">{institution.short_description}</p>
-        ) : null}
+        <p className="inst-card__desc">
+          {institution.short_description ||
+            `Explore programmes, eligibility, and admission details at ${institution.name}.`}
+        </p>
 
         {institution.featured_courses && institution.featured_courses.length > 0 ? (
           <div className="inst-card__courses" aria-label="Featured courses">
@@ -53,6 +54,12 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
                 {courseName}
               </span>
             ))}
+          </div>
+        ) : institution.current_academic_year ? (
+          <div className="inst-card__courses">
+            <span className="inst-card__course-chip">
+              Academic Year {institution.current_academic_year}
+            </span>
           </div>
         ) : null}
 

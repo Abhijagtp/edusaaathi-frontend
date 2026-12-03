@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdmissionEnquiry, EnquiryStatus, Institution } from "@/lib/university-types";
 import { ENQUIRY_STATUS_LABELS } from "@/lib/university-types";
-import { AdminButton, PageHeading, Panel, SearchField, StatCard } from "@/components/adminuser/admin-ui";
+import { AdminButton, PageHeading, SearchField, StatCard } from "@/components/adminuser/admin-ui";
 import { EnquiryManagementTable } from "@/components/adminuser/enquiry-management-table";
 import styles from "@/components/adminuser/admin.module.css";
 
@@ -80,7 +80,7 @@ export default function AdminAdmissionEnquiriesPage() {
   const convertedCount = enquiries.filter((e) => e.status === "CONVERTED").length;
 
   return (
-    <div className={styles.pageStack}>
+    <div className={styles.pageContent}>
       <PageHeading
         eyebrow="STUDENT COUNSELLING"
         title="Admission Enquiries"
@@ -92,67 +92,62 @@ export default function AdminAdmissionEnquiriesPage() {
         }
       />
 
-      <div className={styles.statGrid}>
-        <StatCard label="Total Enquiries" value={enquiries.length} icon="inbox" tone="indigo" />
-        <StatCard label="New" value={newCount} icon="bell" tone="amber" />
-        <StatCard label="Follow-up Required" value={followUpCount} icon="clock" tone="blue" />
-        <StatCard label="Converted" value={convertedCount} icon="check-circle" tone="green" />
+      <div className={styles.fourStatsGrid}>
+        <StatCard label="Total Enquiries" value={enquiries.length} helper="All university leads" icon="inbox" tone="indigo" />
+        <StatCard label="New" value={newCount} helper="Awaiting first contact" icon="bell" tone="amber" />
+        <StatCard label="Follow-up Required" value={followUpCount} helper="Needs attention" icon="clock" tone="blue" />
+        <StatCard label="Converted" value={convertedCount} helper="Enrolled students" icon="check-circle" tone="green" />
       </div>
 
-      <Panel>
-        <div className={styles.filterBar} style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
+      <section className={styles.tablePanel}>
+        <div className={styles.tablePanelTop}>
+          <div>
+            <strong>Student Enquiries</strong>
+            <span>Showing {filtered.length} of {enquiries.length} enquiries</span>
+          </div>
+        </div>
+
+        <div className={styles.filterBar}>
           <SearchField value={search} onChange={setSearch} placeholder="Search student, phone, email..." />
-          <select
-            className={styles.select}
-            value={institutionFilter}
-            onChange={(e) => setInstitutionFilter(e.target.value)}
-            aria-label="Filter by university"
-          >
-            <option value="ALL">All Universities</option>
-            {institutions.map((inst) => (
-              <option key={inst.id} value={String(inst.id)}>
-                {inst.name}
-              </option>
-            ))}
-          </select>
-          <input
-            type="text"
-            className={styles.input}
-            value={courseFilter}
-            onChange={(e) => setCourseFilter(e.target.value)}
-            placeholder="Filter by course..."
-            aria-label="Filter by course"
-            style={{ maxWidth: 180 }}
-          />
-          <select
-            className={styles.select}
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            aria-label="Filter by status"
-          >
-            <option value="ALL">All Statuses</option>
-            {(Object.keys(ENQUIRY_STATUS_LABELS) as EnquiryStatus[]).map((key) => (
-              <option key={key} value={key}>
-                {ENQUIRY_STATUS_LABELS[key]}
-              </option>
-            ))}
-          </select>
-          <input
-            type="date"
-            className={styles.input}
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            aria-label="From date"
-            style={{ maxWidth: 150 }}
-          />
-          <input
-            type="date"
-            className={styles.input}
-            value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
-            aria-label="To date"
-            style={{ maxWidth: 150 }}
-          />
+          <div className={styles.filterControl}>
+            <select
+              value={institutionFilter}
+              onChange={(e) => setInstitutionFilter(e.target.value)}
+              aria-label="Filter by university"
+            >
+              <option value="ALL">All Universities</option>
+              {institutions.map((inst) => (
+                <option key={inst.id} value={String(inst.id)}>
+                  {inst.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <SearchField value={courseFilter} onChange={setCourseFilter} placeholder="Filter by course..." />
+          <div className={styles.filterControl}>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filter by status"
+            >
+              <option value="ALL">All Statuses</option>
+              {(Object.keys(ENQUIRY_STATUS_LABELS) as EnquiryStatus[]).map((key) => (
+                <option key={key} value={key}>
+                  {ENQUIRY_STATUS_LABELS[key]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className={styles.dateFilters}>
+            <label>
+              <span>From</span>
+              <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+            </label>
+            <label>
+              <span>To</span>
+              <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+            </label>
+          </div>
         </div>
 
         <EnquiryManagementTable
@@ -162,7 +157,7 @@ export default function AdminAdmissionEnquiriesPage() {
             setEnquiries((prev) => prev.map((e) => (e.id === updated.id ? updated : e)));
           }}
         />
-      </Panel>
+      </section>
     </div>
   );
 }

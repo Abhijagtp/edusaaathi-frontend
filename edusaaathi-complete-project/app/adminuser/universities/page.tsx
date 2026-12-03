@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Institution } from "@/lib/university-types";
-import { AdminButton, PageHeading, Panel, SearchField, StatCard } from "@/components/adminuser/admin-ui";
+import { AdminButton, PageHeading, SearchField, StatCard } from "@/components/adminuser/admin-ui";
 import { InstitutionTable } from "@/components/adminuser/institution-table";
 import { InstitutionForm } from "@/components/adminuser/institution-form";
 import styles from "@/components/adminuser/admin.module.css";
@@ -74,7 +74,7 @@ export default function AdminUniversitiesPage() {
   const featuredCount = institutions.filter((i) => i.is_featured).length;
 
   return (
-    <div className={styles.pageStack}>
+    <div className={styles.pageContent}>
       <PageHeading
         eyebrow="INSTITUTION DIRECTORY"
         title="Universities & Colleges"
@@ -93,38 +93,51 @@ export default function AdminUniversitiesPage() {
         }
       />
 
-      <div className={styles.statGrid}>
-        <StatCard label="Total Institutions" value={institutions.length} icon="building" tone="indigo" />
-        <StatCard label="Published" value={publishedCount} icon="check-circle" tone="green" />
-        <StatCard label="Admissions Open" value={openCount} icon="sparkle" tone="amber" />
-        <StatCard label="Featured Partners" value={featuredCount} icon="globe" tone="blue" />
+      <div className={styles.fourStatsGrid}>
+        <StatCard label="Total Institutions" value={institutions.length} helper="Registered partners" icon="building" tone="indigo" />
+        <StatCard label="Published" value={publishedCount} helper="Live in directory" icon="check-circle" tone="green" />
+        <StatCard label="Admissions Open" value={openCount} helper="Accepting applications" icon="sparkle" tone="amber" />
+        <StatCard label="Featured Partners" value={featuredCount} helper="Highlighted on site" icon="globe" tone="blue" />
       </div>
 
-      <Panel>
-        <div className={styles.filterBar} style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
+      <section className={styles.tablePanel}>
+        <div className={styles.tablePanelTop}>
+          <div>
+            <strong>Partner Institutions</strong>
+            <span>Showing {filtered.length} of {institutions.length} institutions</span>
+          </div>
+          <div className={styles.tableTopActions}>
+            <span className={styles.tableTopDot} />
+            <span>Synced with Django backend</span>
+          </div>
+        </div>
+
+        <div className={styles.filterBar}>
           <SearchField value={search} onChange={setSearch} placeholder="Search by name, city, state, or slug..." />
-          <select
-            className={styles.select}
-            value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
-            aria-label="Filter by institution type"
-          >
-            <option value="ALL">All Types</option>
-            <option value="UNIVERSITY">University</option>
-            <option value="COLLEGE">College</option>
-            <option value="INSTITUTE">Institute</option>
-          </select>
-          <select
-            className={styles.select}
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            aria-label="Filter by publication status"
-          >
-            <option value="ALL">All Statuses</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="DRAFT">Draft</option>
-            <option value="ARCHIVED">Archived</option>
-          </select>
+          <div className={styles.filterControl}>
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              aria-label="Filter by institution type"
+            >
+              <option value="ALL">All Types</option>
+              <option value="UNIVERSITY">University</option>
+              <option value="COLLEGE">College</option>
+              <option value="INSTITUTE">Institute</option>
+            </select>
+          </div>
+          <div className={styles.filterControl}>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filter by publication status"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="DRAFT">Draft</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+          </div>
         </div>
 
         <InstitutionTable
@@ -137,7 +150,7 @@ export default function AdminUniversitiesPage() {
           onPublishAction={handlePublishAction}
           onDelete={handleDelete}
         />
-      </Panel>
+      </section>
 
       {modalOpen ? (
         <InstitutionForm

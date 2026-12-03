@@ -22,7 +22,7 @@ export function CampaignTable({
   onToggleHomepage,
   onDelete,
 }: Props) {
-  if (loading) return <div className={styles.emptyState}>Loading campaigns...</div>;
+  if (loading) return <div className={styles.tableLoading}>Loading campaigns…</div>;
 
   if (!campaigns.length) {
     return (
@@ -35,17 +35,17 @@ export function CampaignTable({
   }
 
   return (
-    <div className={styles.tableWrap}>
-      <table className={styles.table}>
+    <div className={styles.tableViewport}>
+      <table className={styles.dataTable}>
         <thead>
           <tr>
-            <th>Campaign & Institution</th>
+            <th>Campaign &amp; Institution</th>
             <th>Academic Year</th>
             <th>Schedule</th>
             <th>Admissions</th>
-            <th>Homepage</th>
+            <th>Homepage Ticker</th>
             <th>Status</th>
-            <th style={{ textAlign: "right" }}>Actions</th>
+            <th className={styles.actionsColumn}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -57,16 +57,16 @@ export function CampaignTable({
             return (
               <tr key={camp.id}>
                 <td>
-                  <div style={{ fontWeight: 700, color: "#0f172a" }}>{camp.title}</div>
-                  <small style={{ color: "#64748b" }}>{inst?.name || `Institution #${camp.institution}`}</small>
+                  <div className={styles.studentName}>{camp.title}</div>
+                  <small className={styles.mutedCell}>{inst?.name || `Institution #${camp.institution}`}</small>
                 </td>
-                <td>{camp.academic_year}</td>
+                <td className={styles.courseCell}>{camp.academic_year}</td>
                 <td>
-                  <div style={{ fontSize: 12 }}>
+                  <div className={styles.dateCell}>
                     {camp.campaign_start_date || "Immediate"} → {camp.campaign_end_date || "No end date"}
                   </div>
                   {camp.application_deadline ? (
-                    <small style={{ color: "#64748b" }}>Deadline: {camp.application_deadline}</small>
+                    <small className={styles.mutedCell}>Deadline: {camp.application_deadline}</small>
                   ) : null}
                 </td>
                 <td>
@@ -77,7 +77,7 @@ export function CampaignTable({
                     variant={camp.show_on_homepage ? "primary" : "secondary"}
                     onClick={() => onToggleHomepage(camp)}
                   >
-                    {camp.show_on_homepage ? `On Homepage (#${camp.display_priority})` : "Hidden"}
+                    {camp.show_on_homepage ? `On Ticker (#${camp.display_priority})` : "Hidden"}
                   </AdminButton>
                 </td>
                 <td>
@@ -90,7 +90,7 @@ export function CampaignTable({
                   </Badge>
                 </td>
                 <td>
-                  <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
+                  <div className={styles.rowActions}>
                     <IconButton label="Edit campaign" icon="edit" onClick={() => onEdit(camp)} />
                     <IconButton
                       label={camp.publication_status === "PUBLISHED" ? "Unpublish" : "Publish"}

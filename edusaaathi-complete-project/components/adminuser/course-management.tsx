@@ -16,7 +16,6 @@ import {
   FieldGrid,
   IconButton,
   Modal,
-  Panel,
   TextAreaField,
   TextField,
   Toggle,
@@ -143,15 +142,17 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
   }
 
   return (
-    <Panel
-      title={`Courses & Programmes (${courses.length})`}
-      subtitle={`Manage degree programmes, fees, eligibility, and admission status for ${institution.name}.`}
-      action={
+    <section className={styles.tablePanel}>
+      <div className={styles.tablePanelTop}>
+        <div>
+          <strong>Courses &amp; Programmes ({courses.length})</strong>
+          <span>Manage degree programmes, fees, eligibility, and admission status for {institution.name}.</span>
+        </div>
         <AdminButton variant="primary" icon="plus" onClick={openCreate}>
           Add Course
         </AdminButton>
-      }
-    >
+      </div>
+
       {!courses.length ? (
         <EmptyState
           icon="file-text"
@@ -159,39 +160,40 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
           description="Add UG, PG, Diploma, or Doctoral programmes offered by this institution."
         />
       ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
+        <div className={styles.tableViewport}>
+          <table className={styles.dataTable}>
             <thead>
               <tr>
                 <th>Course</th>
-                <th>Level & Category</th>
+                <th>Level &amp; Category</th>
                 <th>Duration</th>
                 <th>Fees</th>
                 <th>Admission</th>
-                <th style={{ textAlign: "right" }}>Actions</th>
+                <th className={styles.actionsColumn}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {courses.map((course) => (
                 <tr key={course.id}>
                   <td>
-                    <div style={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
-                      <span>{course.name}</span>
-                      {course.is_featured ? <Badge>Featured</Badge> : null}
-                    </div>
-                    <small style={{ color: "#64748b" }}>/{course.slug}</small>
+                    <div className={styles.studentName}>{course.name}</div>
+                    <small className={styles.mutedCell}>
+                      /{course.slug}{course.is_featured ? " • Featured" : ""}
+                    </small>
                   </td>
                   <td>
-                    <div>{DEGREE_LEVEL_LABELS[course.degree_level] || course.degree_level}</div>
-                    <small style={{ color: "#64748b" }}>{course.category}</small>
+                    <div className={styles.courseCell}>
+                      {DEGREE_LEVEL_LABELS[course.degree_level] || course.degree_level}
+                    </div>
+                    <div className={styles.mutedCell}>{course.category}</div>
                   </td>
-                  <td>{course.duration || "—"}</td>
-                  <td>{course.fee_structure || "Contact institution"}</td>
+                  <td className={styles.dateCell}>{course.duration || "—"}</td>
+                  <td className={styles.mutedCell}>{course.fee_structure || "Contact institution"}</td>
                   <td>
                     <Badge dot>{ADMISSION_STATUS_LABELS[course.admission_status] || course.admission_status}</Badge>
                   </td>
                   <td>
-                    <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
+                    <div className={styles.rowActions}>
                       <IconButton label="Edit course" icon="edit" onClick={() => openEdit(course)} />
                       <IconButton label="Delete course" icon="trash" onClick={() => handleDelete(course)} />
                     </div>
@@ -212,7 +214,7 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
             <>
               <AdminButton onClick={() => setModalOpen(false)}>Cancel</AdminButton>
               <AdminButton variant="primary" type="submit" form="institution-course-form" icon="save" disabled={saving}>
-                {saving ? "Saving..." : editing ? "Save Course" : "Add Course"}
+                {saving ? "Saving…" : editing ? "Save Course" : "Add Course"}
               </AdminButton>
             </>
           }
@@ -244,11 +246,7 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
               />
               <label className={styles.field}>
                 <span>Degree Level</span>
-                <select
-                  className={styles.select}
-                  value={degreeLevel}
-                  onChange={(e) => setDegreeLevel(e.target.value as DegreeLevel)}
-                >
+                <select value={degreeLevel} onChange={(e) => setDegreeLevel(e.target.value as DegreeLevel)}>
                   <option value="UG">Undergraduate (UG)</option>
                   <option value="PG">Postgraduate (PG)</option>
                   <option value="DIPLOMA">Diploma</option>
@@ -258,61 +256,28 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
               </label>
               <label className={styles.field}>
                 <span>Course Category</span>
-                <select
-                  className={styles.select}
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  <option value="ENGINEERING">Engineering & Tech</option>
-                  <option value="MANAGEMENT">Management & MBA</option>
-                  <option value="COMMERCE">Commerce & Banking</option>
-                  <option value="MEDICAL">Medical & Healthcare</option>
-                  <option value="ARTS_SCIENCE">Arts & Science</option>
+                <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                  <option value="ENGINEERING">Engineering &amp; Tech</option>
+                  <option value="MANAGEMENT">Management &amp; MBA</option>
+                  <option value="COMMERCE">Commerce &amp; Banking</option>
+                  <option value="MEDICAL">Medical &amp; Healthcare</option>
+                  <option value="ARTS_SCIENCE">Arts &amp; Science</option>
                   <option value="LAW">Law</option>
-                  <option value="DESIGN">Design & Architecture</option>
+                  <option value="DESIGN">Design &amp; Architecture</option>
                   <option value="ONLINE">Online Certifications</option>
                   <option value="GENERAL">General Programmes</option>
                 </select>
               </label>
-              <TextField
-                label="Duration"
-                name="duration"
-                value={duration}
-                onChange={(e) => setDuration(e.target.value)}
-                placeholder="e.g. 2 Years (4 Semesters)"
-              />
-              <TextField
-                label="Fee Structure"
-                name="fee_structure"
-                value={feeStructure}
-                onChange={(e) => setFeeStructure(e.target.value)}
-                placeholder="e.g. ₹1,45,000 / year"
-              />
+              <TextField label="Duration" name="duration" value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="e.g. 2 Years (4 Semesters)" />
+              <TextField label="Fee Structure" name="fee_structure" value={feeStructure} onChange={(e) => setFeeStructure(e.target.value)} placeholder="e.g. ₹1,45,000 / year" />
             </FieldGrid>
 
-            <TextAreaField
-              label="Eligibility Criteria"
-              name="eligibility"
-              value={eligibility}
-              onChange={(e) => setEligibility(e.target.value)}
-              rows={2}
-              placeholder="e.g. Graduation with 50% aggregate marks"
-            />
-            <TextAreaField
-              label="Course Description"
-              name="description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={3}
-            />
+            <TextAreaField label="Eligibility Criteria" name="eligibility" value={eligibility} onChange={(e) => setEligibility(e.target.value)} rows={2} placeholder="e.g. Graduation with 50% aggregate marks" />
+            <TextAreaField label="Course Description" name="description" value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
             <FieldGrid>
               <label className={styles.field}>
                 <span>Admission Status</span>
-                <select
-                  className={styles.select}
-                  value={admissionStatus}
-                  onChange={(e) => setAdmissionStatus(e.target.value as AdmissionStatus)}
-                >
+                <select value={admissionStatus} onChange={(e) => setAdmissionStatus(e.target.value as AdmissionStatus)}>
                   <option value="OPEN">Admissions Open</option>
                   <option value="CLOSING_SOON">Closing Soon</option>
                   <option value="CLOSED">Admissions Closed</option>
@@ -330,6 +295,6 @@ export function CourseManagement({ institution, courses, onCoursesChange }: Prop
           </form>
         </Modal>
       ) : null}
-    </Panel>
+    </section>
   );
 }

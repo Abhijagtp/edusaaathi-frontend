@@ -9,6 +9,7 @@ import type {
 } from "@/lib/university-types";
 import { AdminButton, FieldGrid, Modal, TextAreaField, TextField, Toggle } from "./admin-ui";
 import { BannerPreview } from "./banner-preview";
+import { useAdminData } from "./admin-data-provider";
 import styles from "./admin.module.css";
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props) {
+  const { courses: catalogCourses } = useAdminData();
   const initialInstitutionId = campaign
     ? typeof campaign.institution === "object"
       ? campaign.institution.id
@@ -41,7 +43,6 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
   const [ctaLabel, setCtaLabel] = useState(campaign?.cta_label || "Explore University");
   const [ctaDestination, setCtaDestination] = useState(campaign?.cta_destination || "");
   const [showOnHomepage, setShowOnHomepage] = useState(Boolean(campaign?.show_on_homepage));
-  const [isFeatured, setIsFeatured] = useState(Boolean(campaign?.is_featured));
   const [displayPriority, setDisplayPriority] = useState(String(campaign?.display_priority ?? 0));
   const [publicationStatus, setPublicationStatus] = useState<CampaignPublicationStatus>(
     campaign?.publication_status || "DRAFT"
@@ -107,7 +108,7 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
       cta_label: ctaLabel.trim() || "Explore University",
       cta_destination: ctaDestination.trim(),
       show_on_homepage: showOnHomepage,
-      is_featured: isFeatured,
+      is_featured: showOnHomepage,
       display_priority: Number(displayPriority) || 0,
       publication_status: publicationStatus,
       admission_status: admissionStatus,
@@ -177,7 +178,6 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
           <label className={styles.field}>
             <span>Associated University / College</span>
             <select
-              className={styles.select}
               value={institutionId}
               onChange={(e) => setInstitutionId(Number(e.target.value))}
               required
@@ -189,6 +189,11 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
                 </option>
               ))}
             </select>
+            {selectedInstitution && selectedInstitution.publication_status !== "PUBLISHED" ? (
+              <small style={{ color: "#b45309", fontWeight: 600 }}>
+                This institution is currently {selectedInstitution.publication_status}. Publish it in Universities &amp; Colleges for this campaign to appear publicly.
+              </small>
+            ) : null}
           </label>
           <TextField
             label="Academic Year"
@@ -198,13 +203,49 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
             placeholder="2026–27"
           />
           <TextField
-            label="Featured Courses (comma-separated)"
+            label="Featured Courses (comma-separated or pick below)"
             name="featured_courses"
             value={featuredCoursesText}
             onChange={(e) => setFeaturedCoursesText(e.target.value)}
             placeholder="MBA, BBA, BCA, MCA"
           />
         </FieldGrid>
+
+        {catalogCourses.length > 0 ? (
+          <div className={styles.field}>
+            <span>Quick-pick from Course Management</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {catalogCourses.map((c) => {
+                const active = parsedCourses.some((p) => p.toLowerCase() === c.name.toLowerCase());
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => {
+                      const next = active
+                        ? parsedCourses.filter((p) => p.toLowerCase() !== c.name.toLowerCase())
+                        : [...parsedCourses, c.name];
+                      setFeaturedCoursesText(next.join(", "));
+                    }}
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: 999,
+                      border: active ? "1px solid #4f46e5" : "1px solid #cbd5e1",
+                      background: active ? "#eef2ff" : "#fff",
+                      color: active ? "#4338ca" : "#334155",
+                      fontSize: 12,
+                      fontWeight: active ? 700 : 500,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {active ? "✓ " : "+ "}
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
 
         <TextAreaField
           label="Promotional Description"
@@ -263,7 +304,6 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
           <label className={styles.field}>
             <span>Admission Status (Manual)</span>
             <select
-              className={styles.select}
               value={admissionStatus}
               onChange={(e) => setAdmissionStatus(e.target.value as AdmissionStatus)}
             >
@@ -275,7 +315,6 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
           <label className={styles.field}>
             <span>Publication Status</span>
             <select
-              className={styles.select}
               value={publicationStatus}
               onChange={(e) => setPublicationStatus(e.target.value as CampaignPublicationStatus)}
             >
@@ -291,18 +330,11 @@ export function CampaignForm({ campaign, institutions, onClose, onSaved }: Props
         </FieldGrid>
 
         <Toggle
-          label="Show on Homepage Banner"
-          description="Include this campaign in the homepage admission banner carousel below the hero section."
+          label="Show on Homepage Ticker"
+          description="Include this campaign in the homepage admissions announcement ticker."
           checked={showOnHomepage}
           onChange={setShowOnHomepage}
           name="show_on_homepage"
-        />
-        <Toggle
-          label="Featured Campaign"
-          description="Prioritize this campaign in homepage and campaign listings."
-          checked={isFeatured}
-          onChange={setIsFeatured}
-          name="is_featured"
         />
 
         {error ? <p className={styles.formError} role="alert">{error}</p> : null}

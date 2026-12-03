@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { AdmissionAnnouncementTicker } from "@/components/admission-announcement-ticker";
 import { ServiceCards } from "@/components/service-cards";
+import { InstitutionGrid } from "@/components/institution-grid";
 import { CourseCard } from "@/components/course-card";
 import { FaqList } from "@/components/faq-list";
 import { EnquiryTrigger } from "@/components/enquiry-trigger";
 import { ArrowRightIcon, ArrowUpRightIcon, BookIcon, CheckIcon, CompassIcon, RouteIcon, SparkIcon } from "@/components/icons";
 import { getCourses } from "@/lib/data-store";
-import { getFeaturedCampaigns } from "@/lib/university-api";
+import { getFeaturedCampaigns, getPublicInstitutions } from "@/lib/university-api";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
@@ -27,10 +28,12 @@ export const metadata: Metadata = {
 const courseOrder = ["bca", "bba", "mba", "b-tech", "mca", "b-com"];
 
 export default async function HomePage() {
-  const [courses, featuredCampaigns] = await Promise.all([
+  const [courses, featuredCampaigns, institutions] = await Promise.all([
     getCourses(),
     getFeaturedCampaigns(),
+    getPublicInstitutions(),
   ]);
+  const homeInstitutions = institutions.slice(0, 6);
   const orderedCourses = [...courses].sort((a, b) => {
     const aIndex = courseOrder.indexOf(a.slug);
     const bIndex = courseOrder.indexOf(b.slug);
@@ -50,6 +53,28 @@ export default async function HomePage() {
       <AdmissionAnnouncementTicker campaigns={featuredCampaigns} />
       <Hero />
       <ServiceCards />
+
+      {homeInstitutions.length > 0 ? (
+        <section id="universities" className="uni-home-section section-pad" aria-labelledby="universities-title">
+          <div className="page-wrap">
+            <div className="section-heading section-heading--split">
+              <div>
+                <p className="eyebrow"><span className="eyebrow__dot" /> PARTNER INSTITUTIONS</p>
+                <h2 id="universities-title">Explore Universities<br /><em>&amp; Colleges</em></h2>
+              </div>
+              <div className="section-heading__aside">
+                <p>Discover universities and colleges officially associated with EduSaathi, compare programmes, and check admission status.</p>
+                <span className="small-note">Only verified partner institutions are listed.</span>
+              </div>
+            </div>
+            <InstitutionGrid institutions={homeInstitutions} />
+            <div className="course-section__foot">
+              <span className="quiet-note">View full profiles, course fees, eligibility, and admission timelines.</span>
+              <Link href="/universities" className="text-link">Explore All Universities <ArrowRightIcon /></Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="courses" className="course-section section-pad" aria-labelledby="courses-title">
         <div className="page-wrap">

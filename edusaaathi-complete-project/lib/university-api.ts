@@ -1,7 +1,7 @@
 import type { AdmissionCampaign, Institution } from "@/lib/university-types";
 
 function getBackendBaseUrl(): string {
-  return (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+  return (process.env.DJANGO_BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "https://edusaaathi.onrender.com").replace(/\/+$/, "");
 }
 
 export function resolveMediaUrl(url: string | null | undefined): string | null {
@@ -9,7 +9,7 @@ export function resolveMediaUrl(url: string | null | undefined): string | null {
   const trimmed = url.trim();
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
   if (trimmed.startsWith("/media/")) {
-    const base = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+    const base = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.DJANGO_BACKEND_URL || "https://edusaaathi.onrender.com").replace(/\/+$/, "");
     return `${base}${trimmed}`;
   }
   return trimmed;

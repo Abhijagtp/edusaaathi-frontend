@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AdmissionCampaign, Institution } from "@/lib/university-types";
-import { AdminButton, PageHeading, Panel, SearchField, StatCard } from "@/components/adminuser/admin-ui";
+import { AdminButton, PageHeading, SearchField, StatCard } from "@/components/adminuser/admin-ui";
 import { CampaignTable } from "@/components/adminuser/campaign-table";
 import { CampaignForm } from "@/components/adminuser/campaign-form";
 import styles from "@/components/adminuser/admin.module.css";
@@ -95,11 +95,11 @@ export default function AdminCampaignsPage() {
   const expiredCount = campaigns.filter((c) => c.publication_status === "EXPIRED").length;
 
   return (
-    <div className={styles.pageStack}>
+    <div className={styles.pageContent}>
       <PageHeading
-        eyebrow="PROMOTIONS & BANNERS"
+        eyebrow="PROMOTIONS & TICKER"
         title="Admission Campaigns"
-        description="Create admission promotions, schedule start/end dates, preview desktop & mobile banners, and control homepage visibility."
+        description="Create admission promotions, schedule start/end dates, preview banners, and control homepage ticker visibility."
         actions={
           <AdminButton
             variant="primary"
@@ -114,27 +114,39 @@ export default function AdminCampaignsPage() {
         }
       />
 
-      <div className={styles.statGrid}>
-        <StatCard label="Total Campaigns" value={campaigns.length} icon="sparkle" tone="indigo" />
-        <StatCard label="Published" value={activeCount} icon="check-circle" tone="green" />
-        <StatCard label="On Homepage" value={homepageCount} icon="globe" tone="amber" />
-        <StatCard label="Expired" value={expiredCount} icon="clock" tone="rose" />
+      <div className={styles.fourStatsGrid}>
+        <StatCard label="Total Campaigns" value={campaigns.length} helper="All scheduled & drafts" icon="sparkle" tone="indigo" />
+        <StatCard label="Published" value={activeCount} helper="Active promotions" icon="check-circle" tone="green" />
+        <StatCard label="On Homepage" value={homepageCount} helper="Shown in ticker" icon="globe" tone="amber" />
+        <StatCard label="Expired" value={expiredCount} helper="Past end date" icon="clock" tone="rose" />
       </div>
 
-      <Panel>
-        <div className={styles.filterBar} style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
+      <section className={styles.tablePanel}>
+        <div className={styles.tablePanelTop}>
+          <div>
+            <strong>Admission Campaigns</strong>
+            <span>Showing {filtered.length} of {campaigns.length} campaigns</span>
+          </div>
+          <div className={styles.tableTopActions}>
+            <span className={styles.tableTopDot} />
+            <span>Auto-expires past end date</span>
+          </div>
+        </div>
+
+        <div className={styles.filterBar}>
           <SearchField value={search} onChange={setSearch} placeholder="Search campaigns or institutions..." />
-          <select
-            className={styles.select}
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            aria-label="Filter campaigns by status"
-          >
-            <option value="ALL">All Statuses</option>
-            <option value="PUBLISHED">Published</option>
-            <option value="DRAFT">Draft</option>
-            <option value="EXPIRED">Expired</option>
-          </select>
+          <div className={styles.filterControl}>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filter campaigns by status"
+            >
+              <option value="ALL">All Statuses</option>
+              <option value="PUBLISHED">Published</option>
+              <option value="DRAFT">Draft</option>
+              <option value="EXPIRED">Expired</option>
+            </select>
+          </div>
         </div>
 
         <CampaignTable
@@ -148,7 +160,7 @@ export default function AdminCampaignsPage() {
           onToggleHomepage={handleToggleHomepage}
           onDelete={handleDelete}
         />
-      </Panel>
+      </section>
 
       {modalOpen ? (
         <CampaignForm

@@ -58,7 +58,8 @@ export function AdmissionEnquiryForm({
     const chosenCourse = courses.find((c) => String(c.id) === selectedCourseId);
     const payload = {
       institution: institutionId,
-      course: chosenCourse ? chosenCourse.id : null,
+      institution_name: institutionName,
+      course: chosenCourse && chosenCourse.id > 0 ? chosenCourse.id : null,
       interested_course_name: chosenCourse ? chosenCourse.name : customCourse.trim(),
       campaign: activeCampaignId || null,
       student_name: studentName.trim(),

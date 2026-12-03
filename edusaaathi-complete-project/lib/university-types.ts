@@ -100,6 +100,7 @@ export type Institution = {
   is_featured: boolean;
   display_priority: number;
   publication_status?: PublicationStatus;
+  catalog_courses?: number[];
   featured_courses?: string[];
   course_count?: number;
   campaign_count?: number;

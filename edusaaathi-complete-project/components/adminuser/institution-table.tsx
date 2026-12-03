@@ -18,7 +18,7 @@ type Props = {
 
 export function InstitutionTable({ institutions, loading, onEdit, onPublishAction, onDelete }: Props) {
   if (loading) {
-    return <div className={styles.emptyState}>Loading institutions...</div>;
+    return <div className={styles.tableLoading}>Loading institutions…</div>;
   }
 
   if (!institutions.length) {
@@ -32,17 +32,17 @@ export function InstitutionTable({ institutions, loading, onEdit, onPublishActio
   }
 
   return (
-    <div className={styles.tableWrap}>
-      <table className={styles.table}>
+    <div className={styles.tableViewport}>
+      <table className={styles.dataTable}>
         <thead>
           <tr>
             <th>Institution</th>
-            <th>Type & Location</th>
+            <th>Type &amp; Location</th>
             <th>Courses</th>
             <th>Admissions</th>
             <th>Status</th>
             <th>Priority</th>
-            <th style={{ textAlign: "right" }}>Actions</th>
+            <th className={styles.actionsColumn}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -51,7 +51,7 @@ export function InstitutionTable({ institutions, loading, onEdit, onPublishActio
             return (
               <tr key={inst.id}>
                 <td>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  <div className={styles.studentCell}>
                     <div
                       style={{
                         width: 40,
@@ -66,33 +66,29 @@ export function InstitutionTable({ institutions, loading, onEdit, onPublishActio
                       }}
                     >
                       {logoUrl ? (
-                        <img src={logoUrl} alt={inst.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                        <img src={logoUrl} alt={inst.name} style={{ width: "100%", height: "100%", objectFit: "contain", padding: 3 }} />
                       ) : (
                         <AdminIcon name="building" size={18} />
                       )}
                     </div>
-                    <div>
-                      <div style={{ fontWeight: 700, color: "#0f172a", display: "flex", alignItems: "center", gap: 6 }}>
-                        <span>{inst.name}</span>
-                        {inst.is_featured ? <Badge>Featured</Badge> : null}
-                      </div>
-                      <small style={{ color: "#64748b" }}>/{inst.slug}</small>
-                    </div>
+                    <span>
+                      <span className={styles.studentName}>{inst.name}</span>
+                      <small>/{inst.slug}{inst.is_featured ? " • Featured" : ""}</small>
+                    </span>
                   </div>
                 </td>
                 <td>
-                  <div>{INSTITUTION_TYPE_LABELS[inst.institution_type] || inst.institution_type}</div>
-                  <small style={{ color: "#64748b" }}>
+                  <div className={styles.courseCell}>
+                    {INSTITUTION_TYPE_LABELS[inst.institution_type] || inst.institution_type}
+                  </div>
+                  <div className={styles.mutedCell}>
                     {[inst.city, inst.state].filter(Boolean).join(", ") || inst.country}
-                  </small>
+                  </div>
                 </td>
                 <td>
-                  <Link
-                    href={`/adminuser/universities/${inst.id}`}
-                    style={{ color: "#4f46e5", fontWeight: 600, textDecoration: "underline" }}
-                  >
-                    {inst.course_count ?? 0} courses
-                  </Link>
+                  <span className={styles.courseCell}>
+                    {inst.course_count ?? 0} selected
+                  </span>
                 </td>
                 <td>
                   <Badge dot>{ADMISSION_STATUS_LABELS[inst.admission_status] || inst.admission_status}</Badge>
@@ -106,15 +102,10 @@ export function InstitutionTable({ institutions, loading, onEdit, onPublishActio
                       : "Draft"}
                   </Badge>
                 </td>
-                <td>{inst.display_priority}</td>
+                <td className={styles.dateCell}>{inst.display_priority}</td>
                 <td>
-                  <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, flexWrap: "wrap" }}>
-                    <Link href={`/adminuser/universities/${inst.id}`}>
-                      <AdminButton variant="secondary" icon="file-text">
-                        Courses
-                      </AdminButton>
-                    </Link>
-                    <IconButton label="Edit institution" icon="edit" onClick={() => onEdit(inst)} />
+                  <div className={styles.rowActions}>
+                    <IconButton label="Edit institution & courses" icon="edit" onClick={() => onEdit(inst)} />
                     {inst.publication_status !== "PUBLISHED" ? (
                       <IconButton
                         label="Publish"

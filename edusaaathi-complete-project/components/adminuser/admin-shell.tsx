@@ -17,7 +17,6 @@ const groups: Array<{ label: string; items: Array<{ label: string; href: string;
   { label: "Lead Management", items: [
     { label: "All Leads", href: "/adminuser/leads", icon: "users" },
     { label: "Website Enquiries", href: "/adminuser/website-enquiries", icon: "inbox" },
-    { label: "Admission Enquiries", href: "/adminuser/admission-enquiries", icon: "mail" },
     { label: "Referral Leads", href: "/adminuser/referral-leads", icon: "referral" },
   ] },
   { label: "Directory & Campaigns", items: [
@@ -40,7 +39,7 @@ const consultantGroups: typeof groups = [
 ];
 
 const crumbLabels: Record<string, string> = {
-  adminuser: "Dashboard", leads: "All Leads", "website-enquiries": "Website Enquiries", "admission-enquiries": "Admission Enquiries", "referral-leads": "Referral Leads",
+  adminuser: "Dashboard", leads: "All Leads", "website-enquiries": "Website Enquiries", "referral-leads": "Referral Leads",
   universities: "Universities & Colleges", campaigns: "Admission Campaigns",
   consultants: "Consultants", referrals: "Referral Tracking", analytics: "Analytics & Reports",
   courses: "Course Management", consultant: "Consultant Workspace", dashboard: "Dashboard", "website-content": "Website Content", settings: "Settings",

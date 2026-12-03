@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { AdmissionEnquiry, EnquiryStatus } from "@/lib/university-types";
 import { ENQUIRY_STATUS_LABELS } from "@/lib/university-types";
-import { AdminButton, Badge, EmptyState, IconButton, Modal, TextAreaField } from "./admin-ui";
+import { AdminButton, EmptyState, IconButton, Modal, TextAreaField } from "./admin-ui";
 import styles from "./admin.module.css";
 
 type Props = {
@@ -55,7 +55,7 @@ export function EnquiryManagementTable({ enquiries, loading, onUpdated }: Props)
     }
   }
 
-  if (loading) return <div className={styles.emptyState}>Loading admission enquiries...</div>;
+  if (loading) return <div className={styles.tableLoading}>Loading admission enquiries…</div>;
 
   if (!enquiries.length) {
     return (
@@ -69,55 +69,55 @@ export function EnquiryManagementTable({ enquiries, loading, onUpdated }: Props)
 
   return (
     <>
-      <div className={styles.tableWrap}>
-        <table className={styles.table}>
+      <div className={styles.tableViewport}>
+        <table className={styles.dataTable}>
           <thead>
             <tr>
               <th>Student</th>
-              <th>Institution & Course</th>
+              <th>Institution &amp; Course</th>
               <th>Campaign</th>
-              <th>Date & Source</th>
+              <th>Date &amp; Source</th>
               <th>Status</th>
-              <th style={{ textAlign: "right" }}>Actions</th>
+              <th className={styles.actionsColumn}>Actions</th>
             </tr>
           </thead>
           <tbody>
             {enquiries.map((eq) => (
               <tr key={eq.id}>
                 <td>
-                  <div style={{ fontWeight: 700, color: "#0f172a" }}>{eq.student_name}</div>
-                  <small style={{ color: "#64748b" }}>
+                  <div className={styles.studentName}>{eq.student_name}</div>
+                  <small className={styles.mutedCell}>
                     {eq.phone} {eq.email ? `• ${eq.email}` : ""}
                   </small>
                 </td>
                 <td>
-                  <div style={{ fontWeight: 600 }}>{eq.institution_name}</div>
-                  <small style={{ color: "#64748b" }}>
+                  <div className={styles.courseCell}>{eq.institution_name}</div>
+                  <small className={styles.mutedCell}>
                     {eq.interested_course_name || eq.course_name || "General Enquiry"}
                   </small>
                 </td>
-                <td>{eq.campaign_title || "—"}</td>
+                <td className={styles.mutedCell}>{eq.campaign_title || "—"}</td>
                 <td>
-                  <div style={{ fontSize: 12 }}>{new Date(eq.created_at).toLocaleDateString("en-IN")}</div>
-                  <small style={{ color: "#64748b" }}>{eq.enquiry_source}</small>
+                  <div className={styles.dateCell}>{new Date(eq.created_at).toLocaleDateString("en-IN")}</div>
+                  <small className={styles.mutedCell}>{eq.enquiry_source}</small>
                 </td>
                 <td>
-                  <select
-                    className={styles.select}
-                    value={eq.status}
-                    aria-label={`Status for ${eq.student_name}`}
-                    onChange={(e) => quickStatusChange(eq, e.target.value as EnquiryStatus)}
-                    style={{ minWidth: 150, padding: "4px 8px", fontSize: 12 }}
-                  >
-                    {(Object.keys(ENQUIRY_STATUS_LABELS) as EnquiryStatus[]).map((key) => (
-                      <option key={key} value={key}>
-                        {ENQUIRY_STATUS_LABELS[key]}
-                      </option>
-                    ))}
-                  </select>
+                  <div className={styles.filterControl}>
+                    <select
+                      value={eq.status}
+                      aria-label={`Status for ${eq.student_name}`}
+                      onChange={(e) => quickStatusChange(eq, e.target.value as EnquiryStatus)}
+                    >
+                      {(Object.keys(ENQUIRY_STATUS_LABELS) as EnquiryStatus[]).map((key) => (
+                        <option key={key} value={key}>
+                          {ENQUIRY_STATUS_LABELS[key]}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </td>
                 <td>
-                  <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
+                  <div className={styles.rowActions}>
                     <IconButton label="View & add notes" icon="note" onClick={() => openDetail(eq)} />
                   </div>
                 </td>
@@ -136,31 +136,41 @@ export function EnquiryManagementTable({ enquiries, loading, onUpdated }: Props)
             <>
               <AdminButton onClick={() => setSelected(null)}>Cancel</AdminButton>
               <AdminButton variant="primary" icon="save" onClick={saveChanges} disabled={saving}>
-                {saving ? "Saving..." : "Save Notes & Status"}
+                {saving ? "Saving…" : "Save Notes & Status"}
               </AdminButton>
             </>
           }
         >
           <div className={styles.formStack}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, fontSize: 13 }}>
-              <div><strong>Phone:</strong> {selected.phone}</div>
-              <div><strong>Email:</strong> {selected.email || "—"}</div>
-              <div><strong>Source:</strong> {selected.enquiry_source}</div>
-              <div><strong>Campaign:</strong> {selected.campaign_title || "—"}</div>
+            <div className={styles.detailInfoGrid}>
+              <div className={styles.detailInfoItem}>
+                <span>Phone</span>
+                <strong>{selected.phone}</strong>
+              </div>
+              <div className={styles.detailInfoItem}>
+                <span>Email</span>
+                <strong>{selected.email || "—"}</strong>
+              </div>
+              <div className={styles.detailInfoItem}>
+                <span>Source</span>
+                <strong>{selected.enquiry_source}</strong>
+              </div>
+              <div className={styles.detailInfoItem}>
+                <span>Campaign</span>
+                <strong>{selected.campaign_title || "—"}</strong>
+              </div>
             </div>
             {selected.message ? (
-              <div style={{ background: "#f8fafc", padding: 12, borderRadius: 10, fontSize: 13 }}>
-                <strong>Student Message:</strong>
-                <p style={{ margin: "4px 0 0" }}>{selected.message}</p>
+              <div className={styles.noteCard}>
+                <div>
+                  <p>{selected.message}</p>
+                  <small>Student Message</small>
+                </div>
               </div>
             ) : null}
             <label className={styles.field}>
               <span>Enquiry Status</span>
-              <select
-                className={styles.select}
-                value={statusVal}
-                onChange={(e) => setStatusVal(e.target.value as EnquiryStatus)}
-              >
+              <select value={statusVal} onChange={(e) => setStatusVal(e.target.value as EnquiryStatus)}>
                 {(Object.keys(ENQUIRY_STATUS_LABELS) as EnquiryStatus[]).map((key) => (
                   <option key={key} value={key}>
                     {ENQUIRY_STATUS_LABELS[key]}
