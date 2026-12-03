@@ -45,7 +45,7 @@ export async function SiteFooter() {
         </div>
       </div>
       <div className="site-footer__bottom page-wrap">
-        <span>© {new Date().getFullYear()} Edusaaathi Education Consultancy</span>
+        <span>© {new Date().getFullYear()} Edusaathi Education Counsellor</span>
         <span>Made for the next step.</span>
       </div>
     </footer>
