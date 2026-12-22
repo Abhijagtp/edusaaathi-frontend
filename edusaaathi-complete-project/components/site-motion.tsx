@@ -54,14 +54,30 @@ export function SiteMotion() {
         });
         gsap.utils.toArray<HTMLElement>("[data-reveal-sequence]").forEach((group) => {
           const items = group.querySelectorAll<HTMLElement>("[data-reveal-item]");
-          gsap.fromTo(items, { autoAlpha: 0, y: 18 }, {
+          gsap.fromTo(items, { autoAlpha: 0, y: 28 }, {
             autoAlpha: 1,
             y: 0,
-            duration: 0.6,
-            stagger: 0.14,
+            duration: 0.65,
+            stagger: 0.16,
             ease: "power2.out",
-            scrollTrigger: { trigger: group, start: "top 82%", once: true },
+            scrollTrigger: { trigger: group, start: "top 92%", once: true },
           });
+        });
+        gsap.utils.toArray<HTMLElement>(".help-step").forEach((step, idx) => {
+          gsap.fromTo(
+            step,
+            { y: 18 + idx * 14 },
+            {
+              y: -12 - idx * 8,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".steps-row",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.6,
+              },
+            }
+          );
         });
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((element) => {
           gsap.to(element, {

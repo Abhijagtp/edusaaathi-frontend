@@ -6,26 +6,26 @@ import { AdmissionStatusBadge } from "@/components/admission-status-badge";
 import { ArrowRightIcon } from "@/components/icons";
 
 export function InstitutionCard({ institution }: { institution: Institution }) {
-  const coverUrl = resolveMediaUrl(institution.cover_image);
+  const coverUrl = resolveMediaUrl(institution.cover_image) || "/images/university-campus-default.jpg";
   const logoUrl = resolveMediaUrl(institution.logo);
   const locationText = [institution.city, institution.state].filter(Boolean).join(", ") || institution.country;
 
   return (
     <article className="inst-card">
       <div className="inst-card__cover">
-        {coverUrl ? (
-          <img src={coverUrl} alt={`${institution.name} campus`} className="inst-card__cover-img" />
-        ) : (
-          <div className="inst-card__cover-fallback" aria-hidden="true">
-            <span>{institution.name.slice(0, 2).toUpperCase()}</span>
-          </div>
-        )}
+        <img
+          src={coverUrl}
+          alt={`${institution.name} campus`}
+          className="inst-card__cover-img"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="inst-card__status-wrap">
           <AdmissionStatusBadge status={institution.admission_status} />
         </div>
         {logoUrl ? (
           <div className="inst-card__logo">
-            <img src={logoUrl} alt={`${institution.name} logo`} />
+            <img src={logoUrl} alt={`${institution.name} logo`} loading="lazy" decoding="async" />
           </div>
         ) : null}
       </div>
@@ -39,7 +39,9 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
         </div>
 
         <h3 className="inst-card__title">
-          <Link href={`/universities/${institution.slug}`}>{institution.name}</Link>
+          <Link href={`/universities/${institution.slug}`} className="card-link">
+            {institution.name}
+          </Link>
         </h3>
 
         <p className="inst-card__desc">
@@ -63,11 +65,11 @@ export function InstitutionCard({ institution }: { institution: Institution }) {
           </div>
         ) : null}
 
-        <div className="inst-card__foot">
-          <Link href={`/universities/${institution.slug}`} className="text-link">
+        <footer className="inst-card__foot">
+          <span className="text-link">
             Explore Details <ArrowRightIcon />
-          </Link>
-        </div>
+          </span>
+        </footer>
       </div>
     </article>
   );

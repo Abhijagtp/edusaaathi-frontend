@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ArrowRightIcon, SparkIcon } from "@/components/icons";
 import { EnquiryTrigger } from "@/components/enquiry-trigger";
+
+const CTA_PHRASES = [
+  "Book Free Counselling",
+  "Get Free 1-on-1 Guidance",
+  "Claim Free Admission Help",
+];
 
 function HeroBackdrop() {
   return <div className="hero-backdrop" aria-hidden="true" />;
@@ -12,6 +18,15 @@ function HeroBackdrop() {
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % CTA_PHRASES.length);
+    }, 3400);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -60,30 +75,44 @@ export function Hero() {
         </h1>
 
         <p className="hero-description">
-          Get free counselling with total enquiry solution for all courses and university or board selection — all in one place Edusaathi.
+          Get free 1-on-1 counselling, compare verified partner universities, and get complete admission enquiry support — all in one place at Edusaaathi.
         </p>
 
         <div className="hero-actions">
-          <EnquiryTrigger className="button button--primary hero-primary">
-            Get Free Counselling <ArrowRightIcon />
+          <EnquiryTrigger className="button button--primary hero-primary" aria-label="Book Free Counselling">
+            <span className="hero-primary__text-wrap">
+              <span key={phraseIndex} className="hero-primary__text">
+                {CTA_PHRASES[phraseIndex]}
+              </span>
+            </span>
+            <ArrowRightIcon />
           </EnquiryTrigger>
-          <Link className="button button--outline hero-secondary" href="/courses">
-            Explore Courses <ArrowRightIcon />
+          <Link className="button button--outline hero-secondary" href="/universities">
+            Explore Universities <ArrowRightIcon />
           </Link>
         </div>
 
-        <ul className="hero-proof" aria-label="How Edusaaathi can help">
-          <li className="hero-proof-item">
-            <span />
-            Course discovery
+        <ul className="hero-trust-strip" aria-label="How Edusaaathi supports your admission">
+          <li className="hero-proof-item hero-trust-card">
+            <span className="hero-trust-card__dot" aria-hidden="true" />
+            <div>
+              <strong>100% Free Guidance</strong>
+              <small>Unbiased 1-on-1 counselling</small>
+            </div>
           </li>
-          <li className="hero-proof-item">
-            <span />
-            University & board guidance
+          <li className="hero-proof-item hero-trust-card">
+            <span className="hero-trust-card__dot" aria-hidden="true" />
+            <div>
+              <strong>Partner Universities</strong>
+              <small>Courses, fees &amp; eligibility</small>
+            </div>
           </li>
-          <li className="hero-proof-item">
-            <span />
-            Admission enquiries
+          <li className="hero-proof-item hero-trust-card">
+            <span className="hero-trust-card__dot" aria-hidden="true" />
+            <div>
+              <strong>Admission Support</strong>
+              <small>End-to-end enquiry help</small>
+            </div>
           </li>
         </ul>
       </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { AdmissionAnnouncementTicker } from "@/components/admission-announcement-ticker";
 import { ServiceCards } from "@/components/service-cards";
+import { StudentPathways } from "@/components/student-pathways";
 import { InstitutionGrid } from "@/components/institution-grid";
 import { CourseCard } from "@/components/course-card";
 import { FaqList } from "@/components/faq-list";
@@ -53,6 +54,7 @@ export default async function HomePage() {
       <AdmissionAnnouncementTicker campaigns={featuredCampaigns} />
       <Hero />
       <ServiceCards />
+      <StudentPathways />
 
       {homeInstitutions.length > 0 ? (
         <section id="universities" className="uni-home-section section-pad" aria-labelledby="universities-title">
@@ -142,7 +144,15 @@ export default async function HomePage() {
             <p className="eyebrow"><span className="eyebrow__dot" /> WHY EDUSAAATHI</p>
             <h2 id="why-title">A good next step<br />starts with <em>clarity.</em></h2>
             <p>Choosing a course can bring up a lot of questions. Edusaaathi helps you make sense of the options and find the information to move forward thoughtfully.</p>
-            <div className="why-orbit" data-parallax aria-hidden="true"><span className="why-orbit__centre"><RouteIcon /></span><i /><b /></div>
+            <figure className="why-media-frame">
+              <img
+                src="/images/student-success-guidance.jpg"
+                alt="Students collaborating on their higher education plan"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Clarity before you apply</figcaption>
+            </figure>
           </div>
           <div className="why-list" data-reveal-sequence>
             <article className="why-item" data-reveal-item>
@@ -171,8 +181,13 @@ export default async function HomePage() {
             <div className="counselling-panel__content">
               <p className="eyebrow eyebrow--light"><span className="eyebrow__dot" /> A LITTLE GUIDANCE GOES A LONG WAY</p>
               <h2 id="counselling-title">Not Sure Which Course<br /><em>to Choose?</em></h2>
-              <p>Tell us what you're looking for and take the next step with Edusaaathi.</p>
-              <EnquiryTrigger className="button button--light">Get in Touch <ArrowRightIcon /></EnquiryTrigger>
+              <p>Speak with an EduSaathi counsellor to compare partner universities, check eligibility, and plan your admission enquiry with confidence.</p>
+              <div className="counselling-panel__actions">
+                <EnquiryTrigger className="button button--light">Book Free Counselling <ArrowRightIcon /></EnquiryTrigger>
+                <Link href="/universities" className="button button--outline counselling-panel__secondary">
+                  Explore Universities <ArrowRightIcon />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
