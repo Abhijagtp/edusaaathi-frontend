@@ -9,7 +9,7 @@ export const ADMIN_USER_COOKIE = "edusaathi_admin_user";
 const SESSION_SECONDS = 60 * 60 * 8;
 
 export function getBackendUrl(): string {
-  const raw = process.env.DJANGO_BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "https://edusaaathi.onrender.com";
+  const raw = process.env.DJANGO_BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "https://edusaaathi-backend.onrender.com";
   return raw.trim().replace(/\/+$/, "");
 }
 

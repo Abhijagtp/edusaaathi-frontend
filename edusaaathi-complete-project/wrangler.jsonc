@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edusaaathi-frontend",
+  "main": ".open-next/worker.js",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://edusaaathi.com",
+    "NEXT_PUBLIC_BACKEND_URL": "https://edusaaathi-backend.onrender.com",
+    "DJANGO_BACKEND_URL": "https://edusaaathi-backend.onrender.com"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
